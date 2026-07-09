@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://actors/collectibles/admin_collectible.gd" id="1_admin_collectible"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_admin_collectible"]
+friction = 4.0
+
+[node name="AdminCollectible" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_admin_collectible")
+linear_damp = 3.0
+angular_damp = 7.0
+script = ExtResource("1_admin_collectible")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

@@ -1,0 +1,579 @@
+trophy room
+bomb craft
+bomb test
+stacking room
+LORE OBJECTS
+Trophy Room
+celebrity named objects
+Pocket Mechanics
+TROVES OF STUFF.
+Pocket Sized inventory
+Medium sized+ objects to the cart
+Empty Pockets and bags for results screen
+
+-----
+
+I think this is actually the stress test.
+
+Not because it's complicated...
+
+But because **if we can tell this story without getting confused, then the architecture is good.**
+
+So let's go absurd.
+
+The player is exploring a cave.
+
+They press **E** on a glowing Blast Puff mushroom.
+
+---
+
+# Request
+
+The player wants to interact with the mushroom.
+
+The universe asks:
+
+Anything preventing this?
+
+---
+
+# Blockers
+
+Distance checks.
+
+Close enough.
+
+Good.
+
+Player isn't stunned.
+
+Good.
+
+Mushroom is mature.
+
+Good.
+
+Inventory has room.
+
+Good.
+
+Nobody objects.
+
+Proceed.
+
+---
+
+# Participants
+
+Who wants to participate?
+
+The mushroom.
+
+Inventory.
+
+Audio.
+
+Animation.
+
+Particles.
+
+Statistics.
+
+Quest.
+
+Tutorial.
+
+Companion Goblin.
+
+Everything else stays quiet.
+
+---
+
+# Fulfillment
+
+Everyone quietly does their own job.
+
+The mushroom removes itself from the world.
+
+Inventory creates one Blast Puff.
+
+Animation plays the harvest animation.
+
+Particles release spores.
+
+Audio plays the pluck sound.
+
+Statistics increase Mushrooms Harvested.
+
+Tutorial marks First Blast Puff if applicable.
+
+Quest updates Gather Three Blast Puffs.
+
+Companion Goblin watches.
+
+Nobody tells anyone else what to do.
+
+Everyone simply finishes their own responsibility.
+
+---
+
+# Outcome
+
+Now everyone reports what changed.
+
+Mushroom harvested.
+
+Inventory changed.
+
+Quest progress changed.
+
+Statistics changed.
+
+Tutorial changed.
+
+Companion observed harvesting.
+
+The universe asks...
+
+Does anybody care about any of these?
+
+---
+
+# Round Two
+
+Inventory changed.
+
+Who cares?
+
+Crafting Bench.
+
+Hotbar.
+
+Weight System.
+
+UI.
+
+Storage Network.
+
+---
+
+Inventory finishes.
+
+UI redraws slots.
+
+Weight System recalculates carry weight.
+
+Storage Network checks linked inventory.
+
+Crafting Bench notices new recipe ingredients exist.
+
+---
+
+Quest Progress Changed.
+
+Who cares?
+
+Quest Tracker.
+
+Achievements.
+
+Dialogue.
+
+---
+
+Quest Tracker updates.
+
+Achievement checks.
+
+Not enough yet.
+
+Done.
+
+---
+
+Companion Observed Harvesting.
+
+Who cares?
+
+Companion Memory.
+
+Companion Personality.
+
+Companion Dialogue.
+
+---
+
+Memory stores:
+
+Player harvested Blast Puff.
+
+Personality says:
+
+Interesting.
+
+Dialogue unlocks:
+
+"Those mushrooms explode if you throw them."
+
+---
+
+Statistics Changed.
+
+Who cares?
+
+Analytics.
+
+Nothing else.
+
+Done.
+
+---
+
+Tutorial Changed.
+
+Who cares?
+
+Tutorial UI.
+
+Done.
+
+---
+
+The universe asks again.
+
+Anything new?
+
+---
+
+# Round Three
+
+Crafting Bench says:
+
+Player now owns all required ingredients for Primitive Bomb.
+
+Who cares?
+
+Recipe Book.
+
+Workbench UI.
+
+Companion.
+
+---
+
+Recipe Book unlocks.
+
+Workbench glows.
+
+Companion says:
+
+"Oh!"
+
+"We can build bombs now!"
+
+---
+
+Dialogue Started.
+
+Who cares?
+
+Subtitle System.
+
+Voice Audio.
+
+Camera.
+
+Input.
+
+---
+
+Subtitles appear.
+
+Voice plays.
+
+Camera looks toward companion.
+
+Input temporarily disables attack.
+
+---
+
+Dialogue finishes.
+
+Reports:
+
+Dialogue Complete.
+
+---
+
+The universe asks.
+
+Does anybody care?
+
+---
+
+# Round Four
+
+Dialogue Complete.
+
+Who cares?
+
+Input.
+
+Quest.
+
+Companion.
+
+---
+
+Input restores control.
+
+Quest advances.
+
+Companion returns to follow behavior.
+
+---
+
+Quest Advanced.
+
+Who cares?
+
+Journal.
+
+Save System.
+
+Autosave Icon.
+
+---
+
+Journal updates.
+
+Save System marks world dirty.
+
+Autosave icon spins.
+
+---
+
+Autosave finishes.
+
+Reports:
+
+World Saved.
+
+---
+
+Universe asks.
+
+Anybody?
+
+Nobody.
+
+---
+
+Silence.
+
+Going once...
+
+Going twice...
+
+Nothing.
+
+---
+
+The universe smiles.
+
+Everything that wanted attention received it.
+
+Nothing is waiting.
+
+Nothing was skipped.
+
+The world is quiet again.
+
+Ready.
+
+---
+
+Now here's the thing that made me smile while writing this.
+
+Notice that **nobody ever had a list of everything that should happen.**
+
+The player didn't say:
+
+Harvest mushroom, then update inventory, then update UI, then update quests...
+
+The player only said:
+
+I want this mushroom.
+
+The mushroom only knew how to become harvested.
+
+The inventory only knew how to store things.
+
+The UI only knew how to redraw itself.
+
+The companion only knew how to remember things.
+
+Every system behaved like a coworker. They each waited until something relevant happened, handled their own responsibility, then politely let the universe know if their work had created anything new worth mentioning.
+
+And that's what I think is the breakthrough.
+
+The engine isn't orchestrating gameplay.
+
+It's **hosting conversations**.
+
+The world becomes a room full of specialists. Every time something happens, the universe asks:
+
+> Who has something to contribute?
+
+Everyone who raises their hand gets a turn.
+
+Then the universe asks again.
+
+Eventually...
+
+Nobody raises their hand.
+
+The conversation ends.
+
+The world continues.
+
+-----
+
+Yeah that's right. So I want this node editor to be able to make each of those sequences and have them all connect to each other. So in MY brain, almost each section would be it's own script file. What I'm hoping for, is we can create function nodes that we can slide around too, so it would just be a PIECE of a full script file. Like, we can have an entire Tools script, and then we just drag nodes for each function down on the table.
+
+I think in the end, it would be great to have a file where ALL it's doing is running each function in order and that's it. So we build the node sequence, hit create file, and then that file is just like
+
+Interact()
+ObjectgetID()
+Collect()
+End()
+
+Or something like that. Was that comprehensible? Haha
+
+-----
+
+Yes, totally comprehensible.
+
+You’re describing **three layers**:
+
+## 1. Script File Nodes
+
+Big containers.
+
+Examples:
+
+Player Tools
+Quacktion Gadget
+Target Finder
+Inventory Tools
+Mushroom Tools
+Sequence Host
+
+Each one could become one script file.
+
+## 2. Function Nodes
+
+Little movable chunks inside or around those files.
+
+Examples:
+
+Interact
+Get Target ID
+Check Distance
+Check Inventory Space
+Collect Item
+Report Outcome
+End Sequence
+
+These are pieces of script files.
+
+## 3. Sequence Files
+
+Tiny “runner” scripts whose whole job is to call functions in order.
+
+So instead of one giant script doing everything, the generated sequence file is basically:
+
+Start interaction
+Get target
+Check blockers
+Collect item
+Report outcomes
+End
+
+That’s extremely clean.
+
+The node editor becomes a **code choreography tool**.
+
+Not the full code.
+
+The choreography.
+
+It says:
+
+This function lives over here.
+
+That function lives over there.
+
+This sequence calls them in this order.
+
+Then this outcome starts that sequence.
+
+That means you’d have:
+
+**Tool files**
+: contain reusable functions.
+
+**Object files**
+: contain object-specific behavior.
+
+**Sequence files**
+: contain the ordered flow.
+
+So your mushroom harvest sequence might generate:
+
+PlayerInput script
+QuacktionGadget script
+TargetFinder script
+MushroomInteractable script
+Inventory script
+QuestListener script
+HarvestBlastPuffSequence script
+
+And that last sequence file is beautifully boring.
+
+It only coordinates.
+
+No deep logic.
+
+Just:
+
+Ask target finder.
+Ask blockers.
+Run participants.
+Gather outcomes.
+Pass outcomes back to host.
+Finish.
+
+That is exactly the kind of system that would make screenshots useful, because your node map becomes the readable source of truth.
+
+I’d name the layers like this:
+
+**Files**
+: where functions live.
+
+**Functions**
+: reusable actions/checks.
+
+**Sequences**
+: ordered conversations.
+
+**Outcomes**
+: what gets passed to the next sequence.
+
+And the golden rule:
+
+**Logic lives in functions.
+Flow lives in sequences.
+Ownership lives in files.**
+
+That’s the cleanest version of what you’re describing.

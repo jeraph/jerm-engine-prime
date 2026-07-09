@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BombProfile" format=3 uid="uid://nj2efhshn40u"]
+
+[ext_resource type="Script" uid="uid://cvo56h4cjnart" path="res://profiles/bomb_profile.gd" id="1_bomb"]
+[ext_resource type="Resource" path="res://profiles/default_identity_profile.tres" id="2_identity"]
+[ext_resource type="Resource" uid="uid://bier7cdwersy6" path="res://profiles/default_visual_profile.tres" id="3_visual"]
+[ext_resource type="Resource" path="res://profiles/delivery/basic_lob_delivery.tres" id="4_delivery"]
+[ext_resource type="Resource" path="res://profiles/default_impact_profile.tres" id="5_impact"]
+[ext_resource type="Resource" uid="uid://bgkvucjlscssx" path="res://profiles/default_explosion_profile.tres" id="6_explosion"]
+
+[resource]
+script = ExtResource("1_bomb")
+key = "default_bomb"
+label = "Default Bomb"
+tags = Array[String](["bomb", "default", "template"])
+identity_profile = ExtResource("2_identity")
+visual_profile = ExtResource("3_visual")
+delivery_profile = ExtResource("4_delivery")
+impact_profile = ExtResource("5_impact")
+explosion_profile = ExtResource("6_explosion")
+casing = "default"
+delivery = "lob"
+effects = Array[String](["pop"])
+color = Color(0.92, 0.72, 0.28, 1)
+projectile_up_boost = 9.0
+explosion_color = Color(0.92, 0.72, 0.28, 0.45)

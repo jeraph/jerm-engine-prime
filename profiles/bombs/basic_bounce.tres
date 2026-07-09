@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BombProfile" format=3]
+
+[ext_resource type="Script" uid="uid://cvo56h4cjnart" path="res://profiles/bomb_profile.gd" id="1_bomb"]
+[ext_resource type="Resource" path="res://profiles/delivery/basic_lob_delivery.tres" id="2_delivery"]
+[ext_resource type="Resource" path="res://profiles/impact/basic_bounce_impact.tres" id="3_impact"]
+[ext_resource type="Resource" uid="uid://bgkvucjlscssx" path="res://profiles/default_explosion_profile.tres" id="4_explosion"]
+[ext_resource type="Resource" path="res://profiles/default_force_profile.tres" id="5_force"]
+
+[resource]
+script = ExtResource("1_bomb")
+key = "basic_bounce"
+label = "Basic Bounce"
+tags = Array[String](["bomb", "basic", "delivery_lob", "impact_bounce"])
+interactions = Array[String](["inspect", "equip", "test_bomb"])
+delivery_profile = ExtResource("2_delivery")
+impact_profile = ExtResource("3_impact")
+explosion_profile = ExtResource("4_explosion")
+force_profile = ExtResource("5_force")
+casing = "basic"
+delivery = "lob"
+effects = Array[String](["bounce_on_hit", "explosion_visual", "radial_force"])
+shape = "sphere"
+color = Color(0.34, 0.86, 0.46, 1)
+scale = Vector3(0.5, 0.5, 0.5)
+explosion_color = Color(0.34, 0.86, 0.46, 0.45)

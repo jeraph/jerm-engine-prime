@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://db8sjbeqfjvoq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_glove"]
+size = Vector3(0.72, 0.28, 0.52)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glove_cuff"]
+albedo_color = Color(0.18, 0.12, 0.08, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glove_palm"]
+albedo_color = Color(0.72, 0.36, 0.12, 1)
+roughness = 0.62
+
+[sub_resource type="BoxMesh" id="BoxMesh_glove_cuff"]
+size = Vector3(0.72, 0.28, 0.52)
+
+[sub_resource type="SphereMesh" id="SphereMesh_glove_palm"]
+radius = 0.26
+height = 0.52
+
+[node name="WallGlove" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+metadata/gear_key = "wall_glove"
+metadata/tool_key = "wall_glove"
+metadata/label = "Wall Glove"
+metadata/kind = "gear"
+metadata/category = "gear"
+metadata/tags = Array[String](["gear", "glove", "wall_traversal", "movement"])
+metadata/interactions = Array[String](["inspect", "equip"])
+metadata/gear_slot = "glove"
+metadata/tool = "wall_glove"
+metadata/unlocks = Array[String](["wall_traversal"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_wall_glove")
+
+[node name="Cuff" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_glove_cuff")
+mesh = SubResource("BoxMesh_glove_cuff")
+
+[node name="Palm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.82, 0, 0, 0, 1, 0, 0.34, 0)
+material_override = SubResource("StandardMaterial3D_glove_palm")
+mesh = SubResource("SphereMesh_glove_palm")

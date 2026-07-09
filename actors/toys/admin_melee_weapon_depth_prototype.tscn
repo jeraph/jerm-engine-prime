@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://bcp5uu8myef7c"]
+
+[ext_resource type="Script" uid="uid://cqx0wbiq3bmva" path="res://actors/toys/admin_melee_weapon.gd" id="1_admin_melee_weapon"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_admin_melee_weapon"]
+friction = 2.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dici5"]
+albedo_color = Color(0.46, 0.31, 0.18, 1)
+roughness = 0.68
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_handle"]
+top_radius = 0.055
+bottom_radius = 0.065
+height = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pkchl"]
+albedo_color = Color(0.52, 0.54, 0.58, 1)
+roughness = 0.68
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.18
+height = 0.36
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1l2ub"]
+albedo_color = Color(0.52, 0.54, 0.58, 1)
+roughness = 0.68
+
+[sub_resource type="PrismMesh" id="PrismMesh_5n84y"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_admin_melee_weapon"]
+radius = 0.22451171
+height = 1.9577833
+
+[sub_resource type="Animation" id="Animation_charged"]
+resource_name = "Charged"
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_charging"]
+resource_name = "Charging"
+length = 0.35
+
+[sub_resource type="Animation" id="Animation_free_look"]
+resource_name = "FreeLook"
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_hip"]
+resource_name = "Hip"
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_dici5"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_released"]
+resource_name = "Released"
+length = 0.25
+
+[sub_resource type="Animation" id="Animation_world"]
+resource_name = "World"
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_melee_states"]
+_data = {
+&"Charged": SubResource("Animation_charged"),
+&"Charging": SubResource("Animation_charging"),
+&"FreeLook": SubResource("Animation_free_look"),
+&"Hip": SubResource("Animation_hip"),
+&"RESET": SubResource("Animation_dici5"),
+&"Released": SubResource("Animation_released"),
+&"World": SubResource("Animation_world")
+}
+
+[node name="BasicDepthMeleePrototype" type="RigidBody3D" unique_id=2087910522]
+transform = Transform3D(1.0000001, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999998, 0, 0, 0)
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_admin_melee_weapon")
+linear_damp = 3.0
+angular_damp = 8.0
+script = ExtResource("1_admin_melee_weapon")
+label = "Basic Depth Melee Prototype"
+tool_key = "basic_depth_melee_prototype"
+metadata/tool_key = "basic_depth_melee_prototype"
+metadata/label = "Basic Depth Melee Prototype"
+metadata/kind = "melee_weapon"
+metadata/category = "tools"
+metadata/tags = ["tool", "melee", "weapon", "morningstar"]
+metadata/interactions = ["inspect", "equip"]
+metadata/tool = "melee_weapon"
+metadata/melee_style = "morningstar"
+
+[node name="Node3D" type="Node3D" parent="." unique_id=608647182]
+
+[node name="Handle" type="MeshInstance3D" parent="Node3D" unique_id=271637811]
+transform = Transform3D(1, 0, 0, 0, 1.7175846, 0, 0, 0, 1, 0, 0.81828487, -1.8327992e-08)
+material_override = SubResource("StandardMaterial3D_dici5")
+mesh = SubResource("CylinderMesh_handle")
+
+[node name="Head" type="MeshInstance3D" parent="Node3D" unique_id=942746359]
+transform = Transform3D(-5.245368e-08, 0, -0.73512536, 0, 1.2, 0, 1.2, 0, -3.213335e-08, 0, 1.7073215, 0)
+material_override = SubResource("StandardMaterial3D_pkchl")
+mesh = SubResource("SphereMesh_head")
+
+[node name="Head" type="MeshInstance3D" parent="Node3D/Head" unique_id=249458677]
+transform = Transform3D(-2.3168381e-08, -0.44372627, 0, 0.5300307, -1.9395891e-08, 0, 0, 0, 0.10372351, -0.21939719, -0.0077971295, 0)
+material_override = SubResource("StandardMaterial3D_1l2ub")
+mesh = SubResource("PrismMesh_5n84y")
+
+[node name="LH_Position" type="Node3D" parent="Node3D" unique_id=1353297255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5574227, 0)
+
+[node name="RMB_Position" type="Node3D" parent="Node3D" unique_id=551023622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8626451e-09, 1.242394, 3.7252903e-09)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1991530946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9631994, -3.1057539e-09)
+shape = SubResource("CapsuleShape3D_admin_melee_weapon")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1436512984]
+libraries/ = SubResource("AnimationLibrary_melee_states")

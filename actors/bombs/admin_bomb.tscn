@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://jmusucbyiyqr"]
+
+[ext_resource type="Script" uid="uid://2nwac7ej8hs3" path="res://actors/bombs/admin_bomb.gd" id="1_admin_bomb"]
+[ext_resource type="Resource" uid="uid://nj2efhshn40u" path="res://profiles/bombs/default_bomb.tres" id="2_default_bomb"]
+[ext_resource type="Resource" path="res://profiles/default_identity_profile.tres" id="3_identity"]
+[ext_resource type="Resource" uid="uid://bier7cdwersy6" path="res://profiles/default_visual_profile.tres" id="4_visual"]
+[ext_resource type="Resource" path="res://profiles/delivery/basic_lob_delivery.tres" id="5_delivery"]
+[ext_resource type="Resource" path="res://profiles/default_impact_profile.tres" id="6_impact"]
+[ext_resource type="Resource" uid="uid://bgkvucjlscssx" path="res://profiles/default_explosion_profile.tres" id="7_explosion"]
+[ext_resource type="Resource" path="res://profiles/default_force_profile.tres" id="8_force"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_admin_bomb"]
+friction = 2.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g34i7"]
+radius = 0.275
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fy131"]
+albedo_color = Color(0.6447043, 0.42088416, 0.7422702, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_mrtjo"]
+radius = 0.275
+height = 0.55
+
+[node name="DefaultBomb" type="RigidBody3D" unique_id=1743761864]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_admin_bomb")
+linear_damp = 4.0
+angular_damp = 8.0
+script = ExtResource("1_admin_bomb")
+profile = ExtResource("2_default_bomb")
+identity_profile = ExtResource("3_identity")
+visual_profile = ExtResource("4_visual")
+card_delivery_profile = ExtResource("5_delivery")
+impact_profile = ExtResource("6_impact")
+card_explosion_profile = ExtResource("7_explosion")
+card_force_profile = ExtResource("8_force")
+delivery_profile = ExtResource("5_delivery")
+explosion_profile = ExtResource("7_explosion")
+force_profile = ExtResource("8_force")
+metadata/bomb_key = "default_bomb"
+metadata/definition_id = "basic_bomb"
+metadata/label = "Default Bomb"
+metadata/kind = "bomb_template"
+metadata/category = "tools"
+metadata/tags = Array[String](["bomb", "default", "template"])
+metadata/interactions = Array[String](["inspect", "equip", "test_bomb"])
+metadata/bomb_index = 0
+metadata/casing = "default"
+metadata/delivery = "lob"
+metadata/modifiers = Array[String]([])
+metadata/trigger = "impact"
+metadata/idle = "none"
+metadata/outcome = "force_volume"
+metadata/force = "push"
+metadata/force_strength = 8.0
+metadata/effects = Array[String](["pop"])
+metadata/color = Color(0.6447043, 0.42088416, 0.7422702, 1)
+metadata/explosion_radius = 4.0
+metadata/explosion_color = Color(1, 0.82, 0.28, 0.45)
+metadata/projectile_speed = 18.0
+metadata/projectile_lifetime = 4.0
+metadata/delivery_motion = "gravity"
+metadata/projectile_up_boost = 9.0
+metadata/delivery_profile = ExtResource("5_delivery")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1962656091]
+shape = SubResource("SphereShape3D_g34i7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=320184957]
+material_override = SubResource("StandardMaterial3D_fy131")
+mesh = SubResource("SphereMesh_mrtjo")
+
+[node name="Hand_Positions" type="Node" parent="." unique_id=462414138]
+
+[node name="RH_Position" type="Node3D" parent="Hand_Positions" unique_id=1128655907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38127267, 0.1864245, 0)
+metadata/_edit_group_ = true
+
+[node name="LH_Position" type="Node3D" parent="Hand_Positions" unique_id=787276976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27877596, -0.16202271, 0)
+metadata/_edit_group_ = true

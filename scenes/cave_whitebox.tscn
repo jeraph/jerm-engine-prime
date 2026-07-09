@@ -1,0 +1,409 @@
+[gd_scene format=3 uid="uid://ww6trhvvtjow"]
+
+[ext_resource type="PackedScene" path="res://ui/crosshair_hud.tscn" id="2_crosshair"]
+[ext_resource type="PackedScene" path="res://ui/goblin_console_hud.tscn" id="3_console"]
+[ext_resource type="PackedScene" uid="uid://cp6otgvvptbkg" path="res://actors/modular/WALL.tscn" id="6_eaa6p"]
+[ext_resource type="PackedScene" path="res://actors/coins/currency_spawner.tscn" id="7_currency_spawner"]
+[ext_resource type="PackedScene" uid="uid://dterd32lnekud" path="res://scenes/world.tscn" id="7_t67w6"]
+[ext_resource type="PackedScene" path="res://ui/hotbar_hud.tscn" id="8_hotbar_hud"]
+[ext_resource type="PackedScene" uid="uid://jmusucbyiyqr" path="res://actors/bombs/admin_bomb.tscn" id="10_bomb"]
+[ext_resource type="Resource" path="res://profiles/bombs/basic_lob.tres" id="15_basic_lob"]
+[ext_resource type="Resource" path="res://profiles/bombs/basic_hitscan.tres" id="16_basic_hitscan"]
+[ext_resource type="Resource" path="res://profiles/bombs/basic_shotgun.tres" id="17_basic_shotgun"]
+[ext_resource type="Resource" path="res://profiles/bombs/basic_missile.tres" id="18_basic_missile"]
+[ext_resource type="Resource" path="res://profiles/bombs/basic_bounce.tres" id="19_basic_bounce"]
+[ext_resource type="PackedScene" uid="uid://c4kjgelu0r4u7" path="res://actors/modular/protowall.tscn" id="19_wall"]
+[ext_resource type="PackedScene" path="res://actors/stackables/admin_stackable.tscn" id="20_stackable"]
+[ext_resource type="PackedScene" uid="uid://cdikwuil6m4g3" path="res://actors/modular/protoramp.tscn" id="21_protoramp"]
+[ext_resource type="PackedScene" uid="uid://n6gqfknyon6x" path="res://assets/Grass/grass_surface.tscn" id="21_rinjn"]
+[ext_resource type="PackedScene" path="res://TEST_ENVIRONMENT/programmatic_npc_walker.tscn" id="22_3qed7"]
+[ext_resource type="PackedScene" uid="uid://dmp0kjr8g7w2d" path="res://actors/modular/proto_storage_chest.tscn" id="22_eaa6p"]
+[ext_resource type="Resource" path="res://profiles/stackables/basic_stackable_plank.tres" id="22_stackable_plank"]
+[ext_resource type="Resource" path="res://profiles/stackables/basic_stackable_cylinder.tres" id="23_stackable_cylinder"]
+[ext_resource type="Resource" path="res://profiles/stackables/basic_stackable_sphere.tres" id="24_stackable_sphere"]
+[ext_resource type="PackedScene" path="res://actors/junk/junk_spawner.tscn" id="25_junk_spawner"]
+[ext_resource type="PackedScene" uid="uid://bn6bihvvw2jpm" path="res://actors/player.tscn" id="28_player_scene"]
+[ext_resource type="Texture2D" uid="uid://3lvnhhg0y1jr" path="res://assets/skybox/Painterly Sky BGs (177).png" id="29_skybox"]
+[ext_resource type="PackedScene" uid="uid://bo31p0botrchn" path="res://actors/toys/mushroom_torch.tscn" id="30_mushroom_torch"]
+[ext_resource type="PackedScene" uid="uid://bcp5uu8myef7c" path="res://actors/toys/admin_melee_weapon_depth_prototype.tscn" id="32_depth_melee"]
+[ext_resource type="PackedScene" uid="uid://db8sjbeqfjvoq" path="res://actors/toys/wall_glove.tscn" id="33_wall_glove"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_cave"]
+panorama = ExtResource("29_skybox")
+
+[sub_resource type="Sky" id="Sky_cave"]
+sky_material = SubResource("PanoramaSkyMaterial_cave")
+
+[sub_resource type="Environment" id="Environment_cave"]
+background_mode = 2
+sky = SubResource("Sky_cave")
+ambient_light_source = 2
+ambient_light_color = Color(0.6984727, 0.8747652, 0.8920999, 1)
+ambient_light_energy = 0.22
+reflected_light_source = 2
+tonemap_mode = 3
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.15
+adjustment_enabled = true
+adjustment_contrast = 1.12
+adjustment_saturation = 1.02
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t67w6"]
+friction = 8.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d16tp"]
+friction = 8.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gl3tv"]
+friction = 8.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7pron"]
+friction = 8.5
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1fh5r"]
+friction = 5.5
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0wel1"]
+friction = 5.5
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yuwe7"]
+friction = 4.5
+bounce = 0.05
+
+[node name="CaveWhitebox" type="Node3D" unique_id=1887994617]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1880742873]
+environment = SubResource("Environment_cave")
+
+[node name="CrosshairHud" parent="." unique_id=1114188882 instance=ExtResource("2_crosshair")]
+
+[node name="GoblinConsoleHud" parent="." unique_id=1258771822 instance=ExtResource("3_console")]
+
+[node name="HotbarHud" parent="." unique_id=815168051 instance=ExtResource("8_hotbar_hud")]
+
+[node name="WhiteboxGeometry" type="Node3D" parent="." unique_id=1490408453]
+
+[node name="OuterWalls" type="Node3D" parent="WhiteboxGeometry" unique_id=2075839057]
+
+[node name="BackWall" parent="WhiteboxGeometry/OuterWalls" unique_id=549651046 instance=ExtResource("19_wall")]
+transform = Transform3D(1.0588362, 0, 0, 0, 1, 0, 0, 0, 13.185011, 0.2504139, 0, -17.41132)
+
+[node name="BackWall2" parent="WhiteboxGeometry/OuterWalls" unique_id=1203073103 instance=ExtResource("19_wall")]
+transform = Transform3D(1.0588362, 0, 0, 0, 0.387798, 0, 0, 0, 12.387598, 0.2504139, -1.3799076, -12.020786)
+
+[node name="BackWall3" parent="WhiteboxGeometry/OuterWalls" unique_id=1049297968 instance=ExtResource("19_wall")]
+transform = Transform3D(0.4905506, 0, 0, 0, 0.387798, 0, 0, 0, 12.387598, 5.9780674, 0.6446686, -12.020786)
+
+[node name="LeftWall" parent="WhiteboxGeometry/OuterWalls" unique_id=714833643 instance=ExtResource("19_wall")]
+transform = Transform3D(-1.0661306e-07, 0, -0.99999994, 0, 3.273074, 0, 2.4390225, 0, -4.3711385e-08, -18.921408, 0, -15.010711)
+wall_length = 30.0
+
+[node name="LeftWall2" parent="WhiteboxGeometry/OuterWalls" unique_id=1295168532 instance=ExtResource("19_wall")]
+transform = Transform3D(1.5240784, 0, 0, 0, 3.273074, 0, 0, 0, 1, -2.567936, 0, 18.852604)
+wall_length = 30.0
+
+[node name="RightWall" parent="WhiteboxGeometry/OuterWalls" unique_id=294224218 instance=ExtResource("19_wall")]
+transform = Transform3D(-1.1113086e-07, 0, -0.99999994, 0, 3.273074, 0, 2.542378, 0, -4.3711385e-08, 20.29901, 0, -16.047832)
+wall_length = 30.0
+
+[node name="RightWall2" parent="WhiteboxGeometry/OuterWalls" unique_id=318926318 instance=ExtResource("19_wall")]
+transform = Transform3D(2.2184901, 0, 0, 0, 3.273074, 0, -7.057801e-15, 0, 1, 5.036152, 0, -49.53905)
+wall_length = 30.0
+
+[node name="ProtoWall" parent="WhiteboxGeometry/OuterWalls" unique_id=864623201 instance=ExtResource("19_wall")]
+transform = Transform3D(0.05965154, 0, 0, 0, 1.0000006, 0, 0, 0, 37.26359, -9.644148, -0.025000572, -30.001753)
+
+[node name="ProtoWall2" parent="WhiteboxGeometry/OuterWalls" unique_id=960713637 instance=ExtResource("19_wall")]
+transform = Transform3D(0.05965154, 0, 0, 0, 1.0000006, 0, 0, 0, 74.52718, 10.355852, -0.025000572, -36.001755)
+
+[node name="ProtoWall3" parent="WhiteboxGeometry/OuterWalls" unique_id=1015008180 instance=ExtResource("6_eaa6p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.4150677, 1.800991, 25.465944, -17.618908)
+wall_length = 53.75
+wall_height = 1.0
+wall_thickness = 32.0
+
+[node name="Node3D" parent="WhiteboxGeometry/OuterWalls" unique_id=1362135032 instance=ExtResource("7_t67w6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12290764, 0, -67.87493)
+
+[node name="Player" parent="." unique_id=1518319437 instance=ExtResource("28_player_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+jump_rise_easing = "auto"
+
+[node name="CurrencySpawner" parent="." unique_id=1081020239 instance=ExtResource("7_currency_spawner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3328953, 9.662152, -13.751962)
+currency_count = 35
+spawn_height = 1.2
+
+[node name="CurrencySpawner2" parent="." unique_id=789681018 instance=ExtResource("7_currency_spawner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76365757, 7.062247, -8.762756)
+pile_radius = 2.315
+spawn_height = 1.2
+
+[node name="CurrencySpawner3" parent="." unique_id=240429961 instance=ExtResource("7_currency_spawner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.756052, 4.302414, 16.774744)
+currency_count = 178
+pile_radius = 1.64
+spawn_height = 2.655
+
+[node name="BombSampleGallery" type="Node3D" parent="." unique_id=2088439131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.9537716)
+
+[node name="DefaultBomb" parent="BombSampleGallery" unique_id=1595999030 instance=ExtResource("10_bomb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.05, 0)
+profile = ExtResource("15_basic_lob")
+identity_profile = null
+visual_profile = null
+card_delivery_profile = null
+impact_profile = null
+card_explosion_profile = null
+card_force_profile = null
+bomb_key = "basic_lob"
+metadata/bomb_key = "basic_lob"
+metadata/color = Color(0.92, 0.72, 0.28, 1)
+
+[node name="DefaultBomb2" parent="BombSampleGallery" unique_id=1607439934 instance=ExtResource("10_bomb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.05, 0)
+profile = ExtResource("16_basic_hitscan")
+identity_profile = null
+visual_profile = null
+card_delivery_profile = null
+impact_profile = null
+card_explosion_profile = null
+card_force_profile = null
+bomb_key = "basic_hitscan"
+metadata/bomb_key = "basic_hitscan"
+metadata/color = Color(0.92, 0.72, 0.28, 1)
+
+[node name="DefaultBomb3" parent="BombSampleGallery" unique_id=1048771594 instance=ExtResource("10_bomb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+profile = ExtResource("17_basic_shotgun")
+identity_profile = null
+visual_profile = null
+card_delivery_profile = null
+impact_profile = null
+card_explosion_profile = null
+card_force_profile = null
+bomb_key = "basic_shotgun"
+metadata/bomb_key = "basic_shotgun"
+metadata/color = Color(0.92, 0.72, 0.28, 1)
+
+[node name="DefaultBomb4" parent="BombSampleGallery" unique_id=1508760342 instance=ExtResource("10_bomb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.05, 0)
+profile = ExtResource("18_basic_missile")
+identity_profile = null
+visual_profile = null
+card_delivery_profile = null
+impact_profile = null
+card_explosion_profile = null
+card_force_profile = null
+bomb_key = "basic_missile"
+metadata/bomb_key = "basic_missile"
+metadata/color = Color(0.92, 0.72, 0.28, 1)
+
+[node name="DefaultBomb5" parent="BombSampleGallery" unique_id=793821622 instance=ExtResource("10_bomb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.05, 0)
+profile = ExtResource("19_basic_bounce")
+identity_profile = null
+visual_profile = null
+card_delivery_profile = null
+impact_profile = null
+card_explosion_profile = null
+card_force_profile = null
+bomb_key = "basic_bounce"
+metadata/bomb_key = "basic_bounce"
+metadata/color = Color(0.92, 0.72, 0.28, 1)
+
+[node name="TestNpcGallery" type="Node3D" parent="." unique_id=2004475315]
+
+[node name="ToolSampleGallery" type="Node3D" parent="." unique_id=1644005367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0795689, -4.7683716e-07, -1.3521719)
+
+[node name="SeafoamGlowMushroom" parent="ToolSampleGallery" unique_id=1237268998 instance=ExtResource("30_mushroom_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083575845, 0)
+fog_clear_density = 0.22
+metadata/held_fog_clear_density = 0.22
+metadata/held_fog_clear_color = Color(0.454377, 0.99877864, 0.9999998, 1)
+
+[node name="SeafoamGlowMushroom3" parent="ToolSampleGallery" unique_id=158122457 instance=ExtResource("30_mushroom_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.968672, 0.083575845, -42.73375)
+fog_clear_radius = 34
+fog_clear_density = 0.22
+metadata/held_fog_clear_radius = 34
+metadata/held_fog_clear_density = 0.22
+metadata/held_fog_clear_color = Color(0.454377, 0.99877864, 0.9999998, 1)
+
+[node name="WallGlove" parent="ToolSampleGallery" unique_id=747659955 instance=ExtResource("33_wall_glove")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.16, 0)
+
+[node name="StackableSampleGallery" type="Node3D" parent="." unique_id=1507427701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4927826, 1.7024766, -10.854857)
+
+[node name="BasicStackableBox" parent="StackableSampleGallery" unique_id=1961198907 instance=ExtResource("20_stackable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.42, 0)
+mass = 4.0
+physics_material_override = SubResource("PhysicsMaterial_t67w6")
+gravity_scale = 5.102041
+linear_damp = 4.0
+angular_damp = 10.0
+tags = Array[String](["basic", "stackable", "world_prop", "can_stand_on"])
+prop_mass = 4.0
+friction = 8.0
+prop_linear_damp = 4.0
+prop_angular_damp = 10.0
+
+[node name="BasicStackableBox2" parent="StackableSampleGallery" unique_id=2070282244 instance=ExtResource("20_stackable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.42, 0)
+mass = 4.0
+physics_material_override = SubResource("PhysicsMaterial_d16tp")
+gravity_scale = 5.102041
+linear_damp = 4.0
+angular_damp = 10.0
+tags = Array[String](["basic", "stackable", "world_prop", "can_stand_on"])
+prop_mass = 4.0
+friction = 8.0
+prop_linear_damp = 4.0
+prop_angular_damp = 10.0
+
+[node name="BasicStackableBox3" parent="StackableSampleGallery" unique_id=1628210853 instance=ExtResource("20_stackable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.22, 0)
+mass = 4.0
+physics_material_override = SubResource("PhysicsMaterial_gl3tv")
+gravity_scale = 5.102041
+linear_damp = 4.0
+angular_damp = 10.0
+tags = Array[String](["basic", "stackable", "world_prop", "can_stand_on"])
+prop_mass = 4.0
+friction = 8.0
+prop_linear_damp = 4.0
+prop_angular_damp = 10.0
+
+[node name="BasicStackablePlank" parent="StackableSampleGallery" unique_id=506434883 instance=ExtResource("20_stackable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.16, 0)
+mass = 4.0
+physics_material_override = SubResource("PhysicsMaterial_7pron")
+gravity_scale = 5.102041
+linear_damp = 4.0
+angular_damp = 10.0
+profile = ExtResource("22_stackable_plank")
+stackable_key = "basic_stackable_plank"
+label = "Basic Stackable Plank"
+tags = Array[String](["basic", "stackable", "world_prop", "can_stand_on"])
+color = Color(0.62, 0.48, 0.34, 1)
+prop_scale = Vector3(1.6, 0.28, 0.55)
+prop_mass = 4.0
+friction = 8.5
+prop_linear_damp = 4.0
+prop_angular_damp = 10.0
+metadata/stackable_key = "basic_stackable_plank"
+metadata/label = "Basic Stackable Plank"
+
+[node name="BasicStackableCylinder" parent="StackableSampleGallery" unique_id=777776924 instance=ExtResource("20_stackable")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 1.25, 0.8, 0)
+mass = 2.6
+physics_material_override = SubResource("PhysicsMaterial_1fh5r")
+gravity_scale = 5.102041
+angular_damp = 7.5
+profile = ExtResource("23_stackable_cylinder")
+stackable_key = "basic_stackable_cylinder"
+label = "Basic Stackable Cylinder"
+tags = Array[String](["basic", "stackable", "world_prop", "can_stand_on"])
+shape = "cylinder"
+color = Color(0.72, 0.58, 0.34, 1)
+prop_scale = Vector3(0.42, 0.85, 0.42)
+prop_mass = 2.6
+friction = 5.5
+prop_angular_damp = 7.5
+metadata/stackable_key = "basic_stackable_cylinder"
+metadata/label = "Basic Stackable Cylinder"
+
+[node name="BasicStackableCylinder2" parent="StackableSampleGallery" unique_id=41667337 instance=ExtResource("20_stackable")]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 2.05, 0.8, 0)
+mass = 2.6
+physics_material_override = SubResource("PhysicsMaterial_0wel1")
+gravity_scale = 5.102041
+angular_damp = 7.5
+profile = ExtResource("23_stackable_cylinder")
+stackable_key = "basic_stackable_cylinder"
+label = "Basic Stackable Cylinder"
+tags = Array[String](["basic", "stackable", "world_prop", "can_stand_on"])
+shape = "cylinder"
+color = Color(0.72, 0.58, 0.34, 1)
+prop_scale = Vector3(0.42, 0.85, 0.42)
+prop_mass = 2.6
+friction = 5.5
+prop_angular_damp = 7.5
+metadata/stackable_key = "basic_stackable_cylinder"
+metadata/label = "Basic Stackable Cylinder"
+
+[node name="BasicStackableSphere" parent="StackableSampleGallery" unique_id=1516073744 instance=ExtResource("20_stackable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.65, 0)
+mass = 1.8
+physics_material_override = SubResource("PhysicsMaterial_yuwe7")
+gravity_scale = 5.102041
+linear_damp = 2.5
+angular_damp = 5.5
+profile = ExtResource("24_stackable_sphere")
+stackable_key = "basic_stackable_sphere"
+label = "Basic Stackable Sphere"
+tags = Array[String](["basic", "stackable", "world_prop", "can_stand_on"])
+shape = "sphere"
+color = Color(0.76, 0.48, 0.48, 1)
+prop_scale = Vector3(0.42, 0.42, 0.42)
+prop_mass = 1.8
+friction = 4.5
+bounce = 0.05
+prop_linear_damp = 2.5
+prop_angular_damp = 5.5
+metadata/stackable_key = "basic_stackable_sphere"
+metadata/label = "Basic Stackable Sphere"
+
+[node name="ProgrammaticNpcWalker" parent="." unique_id=570964352 instance=ExtResource("22_3qed7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6675897, 0.4350004, -0.70147896)
+turn_smoothing = 0.01
+wander_radius = 6.0
+target_arrival_distance = 2.0
+pause_after_arrival = 1.0
+floor_snap_distance = 0.15
+hip_bob_speed = 1.33
+
+[node name="JunkSpawner2" parent="." unique_id=1221667161 instance=ExtResource("25_junk_spawner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5649614, 3.5007687, -11.70219)
+junk_count = 12
+spawn_radius_x = 4.64
+
+[node name="JunkSpawner3" parent="." unique_id=162445644 instance=ExtResource("25_junk_spawner")]
+transform = Transform3D(0.02378659, 0, 0.99971706, 0, 1, 0, -0.99971706, 0, 0.02378659, -15.666568, 0.19920015, 15.666193)
+spawn_radius_x = 2.0
+spawn_radius_z = 2.0
+
+[node name="JunkSpawner4" parent="." unique_id=1339000226 instance=ExtResource("25_junk_spawner")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.660693, 0.19920015, -22.918743)
+spawn_radius_x = 25.845
+spawn_radius_z = 3.09
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=877519363]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 1.0683365, 11.056707, -4.772425)
+light_energy = 0.33
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.01
+sky_mode = 1
+
+[node name="GrassSurface" parent="." unique_id=1978299406 instance=ExtResource("21_rinjn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.7881386, 0.61559486, 0, -14.044099)
+active_radius = 20.0
+
+[node name="ProtoRamp" parent="." unique_id=540393236 instance=ExtResource("21_protoramp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4866047, -0.24116337, -0.34176064)
+ramp_length = 13.5
+ramp_height = 8.25
+ramp_width = 4.5
+
+[node name="ProtoStorageChest" parent="." unique_id=28103445 instance=ExtResource("22_eaa6p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.244563, 0, -2.9595003)
+
+[node name="BasicDepthMeleePrototype" parent="." unique_id=2087910522 instance=ExtResource("32_depth_melee")]
+transform = Transform3D(1, 0, 0, 0, 0.82408667, -0.56646377, 0, 0.56646377, 0.82408667, -0.5807766, 0.30347326, -2.2004275)
+
+[node name="DefaultBomb" parent="." unique_id=1743761864 instance=ExtResource("10_bomb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7387712, 0.275, -1.0440216)

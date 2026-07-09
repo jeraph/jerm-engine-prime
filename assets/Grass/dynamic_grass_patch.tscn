@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://assets/Grass/dynamic_grass_patch.gd" id="1_dynamic_grass_patch"]
+
+[node name="DynamicGrassPatch" type="Node3D"]
+script = ExtResource("1_dynamic_grass_patch")

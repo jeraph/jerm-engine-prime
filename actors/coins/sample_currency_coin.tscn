@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://actors/coins/sample_currency_coin.gd" id="1_sample_currency_coin"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_coin"]
+friction = 1.0
+bounce = 0.12
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_coin"]
+height = 0.08
+radius = 0.16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_coin"]
+top_radius = 0.16
+bottom_radius = 0.16
+height = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coin"]
+albedo_color = Color(1, 0.75, 0.12, 1)
+
+[node name="Coin" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_coin")
+linear_damp = 2.0
+angular_damp = 5.0
+script = ExtResource("1_sample_currency_coin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_coin")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_coin")
+mesh = SubResource("CylinderMesh_coin")

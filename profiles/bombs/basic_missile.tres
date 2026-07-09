@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BombProfile" format=3]
+
+[ext_resource type="Script" uid="uid://cvo56h4cjnart" path="res://profiles/bomb_profile.gd" id="1_bomb"]
+[ext_resource type="Resource" path="res://profiles/delivery/basic_missile_delivery.tres" id="2_delivery"]
+[ext_resource type="Resource" path="res://profiles/default_impact_profile.tres" id="3_impact"]
+[ext_resource type="Resource" uid="uid://bgkvucjlscssx" path="res://profiles/default_explosion_profile.tres" id="4_explosion"]
+[ext_resource type="Resource" path="res://profiles/default_force_profile.tres" id="5_force"]
+
+[resource]
+script = ExtResource("1_bomb")
+key = "basic_missile"
+label = "Basic Missile"
+tags = Array[String](["bomb", "basic", "delivery_missile", "impact_explode"])
+interactions = Array[String](["inspect", "equip", "test_bomb"])
+delivery_profile = ExtResource("2_delivery")
+impact_profile = ExtResource("3_impact")
+explosion_profile = ExtResource("4_explosion")
+force_profile = ExtResource("5_force")
+casing = "basic"
+delivery = "missile"
+effects = Array[String](["straight_projectile", "explosion_visual", "radial_force"])
+shape = "capsule"
+color = Color(0.82, 0.82, 0.54, 1)
+scale = Vector3(0.38, 0.72, 0.38)
+explosion_color = Color(0.82, 0.82, 0.54, 0.45)

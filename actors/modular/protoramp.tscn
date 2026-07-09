@@ -1,0 +1,36 @@
+[gd_scene format=4 uid="uid://cdikwuil6m4g3"]
+
+[ext_resource type="Script" uid="uid://bhf1a07lcw04r" path="res://actors/modular/protoramp.gd" id="1_protoramp"]
+[ext_resource type="Texture2D" uid="uid://dr0v1xd7l6aat" path="res://assets/Prototype Textures/PNG/Light/texture_01.png" id="2_grey"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_go3uw"]
+points = PackedVector3Array(-1.5, 0, 0.35, 1.5, 0, 0.35, -1.5, 0, -6.7, 1.5, 0, -6.7, -1.5, 2, -6, 1.5, 2, -6, -1.5, 2, -6.7, 1.5, 2, -6.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp"]
+albedo_texture = ExtResource("2_grey")
+uv1_scale = Vector3(5, 2, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_mho13"]
+_surfaces = [{
+"aabb": AABB(-1.5, 0, -6.7, 3, 2, 7.0499997),
+"format": 34359738369,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AADAvwAAAAAzM7M+AADAvwAAAEAAAMDAAADAPwAAAEAAAMDAAADAvwAAAAAzM7M+AADAPwAAAEAAAMDAAADAPwAAAAAzM7M+AADAvwAAAEAAAMDAAADAvwAAAEBmZtbAAADAPwAAAEBmZtbAAADAvwAAAEAAAMDAAADAPwAAAEBmZtbAAADAPwAAAEAAAMDAAADAvwAAAABmZtbAAADAPwAAAABmZtbAAADAPwAAAEBmZtbAAADAvwAAAABmZtbAAADAPwAAAEBmZtbAAADAvwAAAEBmZtbAAADAvwAAAAAzM7M+AADAPwAAAABmZtbAAADAvwAAAABmZtbAAADAvwAAAAAzM7M+AADAPwAAAAAzM7M+AADAPwAAAABmZtbAAADAvwAAAAAzM7M+AADAvwAAAABmZtbAAADAvwAAAEBmZtbAAADAvwAAAAAzM7M+AADAvwAAAEBmZtbAAADAvwAAAEAAAMDAAADAPwAAAAAzM7M+AADAPwAAAEAAAMDAAADAPwAAAEBmZtbAAADAPwAAAAAzM7M+AADAPwAAAEBmZtbAAADAPwAAAABmZtbA")
+}]
+
+[node name="ProtoRamp" type="StaticBody3D" unique_id=847645778]
+script = ExtResource("1_protoramp")
+metadata/label = "ProtoRamp"
+metadata/kind = "protoramp"
+metadata/category = "structure"
+metadata/tags = Array[String](["protoramp", "ramp", "structure", "can_stand_on"])
+metadata/interactions = Array[String](["inspect", "walk_on"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1819064975]
+shape = SubResource("ConvexPolygonShape3D_go3uw")
+
+[node name="RampMesh" type="MeshInstance3D" parent="." unique_id=1997547185]
+material_override = SubResource("StandardMaterial3D_ramp")
+mesh = SubResource("ArrayMesh_mho13")

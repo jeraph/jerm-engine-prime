@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ExplosionProfile" format=3 uid="uid://bgkvucjlscssx"]
+
+[ext_resource type="Script" uid="uid://d1631ri0dfhi2" path="res://profiles/explosion_profile.gd" id="1_explosion"]
+[ext_resource type="Resource" path="res://profiles/default_force_profile.tres" id="2_force"]
+
+[resource]
+script = ExtResource("1_explosion")
+radius = 4.0
+force_profile = ExtResource("2_force")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AIAnimationTemplate" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://profiles/ai_animation_template.gd" id="1_ai_animation_template"]
+
+[resource]
+script = ExtResource("1_ai_animation_template")
+template_text = "0f_0y_cubic_inout_15f_1.0y_cubic_out_30f_0y"
+authored_fps = 30.0
+loops = false

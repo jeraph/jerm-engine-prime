@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://blpgcfw4d8vp8"]
+
+[ext_resource type="Script" path="res://actors/toys/admin_grappling_hook.gd" id="1_admin_grappling_hook"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_grappling_hook"]
+friction = 2.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_grappling_hook"]
+size = Vector3(0.75, 0.25, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grappling_hook"]
+albedo_color = Color(0.35, 0.85, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_grappling_hook"]
+size = Vector3(0.75, 0.25, 0.25)
+
+[node name="BasicGrapplingHook" type="RigidBody3D" unique_id=1164062182]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_grappling_hook")
+linear_damp = 2.5
+angular_damp = 6.0
+script = ExtResource("1_admin_grappling_hook")
+metadata/tool_key = "basic_grappling_hook"
+metadata/label = "Basic Grappling Hook"
+metadata/kind = "movement_tool"
+metadata/category = "tools"
+metadata/tags = Array[String](["tool", "grapple", "movement"])
+metadata/interactions = Array[String](["inspect", "equip"])
+metadata/tool = "grapple"
+metadata/grapple_range = 80.0
+metadata/grapple_slack_distance = 2.0
+metadata/grapple_pull_acceleration = 38.0
+metadata/grapple_upward_pull_acceleration = 26.0
+metadata/grapple_floor_lift_speed = 4.5
+metadata/grapple_floor_lift_nudge = 0.08
+metadata/grapple_max_pull_speed = 28.0
+metadata/grapple_max_total_speed = 36.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=12937249]
+shape = SubResource("BoxShape3D_grappling_hook")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=690474311]
+material_override = SubResource("StandardMaterial3D_grappling_hook")
+mesh = SubResource("BoxMesh_grappling_hook")

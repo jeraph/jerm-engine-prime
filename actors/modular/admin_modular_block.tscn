@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://drigx3j1rvqrw"]
+
+[ext_resource type="Script" path="res://actors/modular/admin_modular_block.gd" id="1_modular_block"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_modular_block"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_modular_block"]
+
+[node name="AdminModularBlock" type="StaticBody3D" unique_id=518535519]
+script = ExtResource("1_modular_block")
+metadata/label = "Modular Block"
+metadata/kind = "modular_block"
+metadata/category = "blockout"
+metadata/tags = ["modular", "blockout", "can_stand_on"]
+metadata/interactions = ["inspect", "walk_on"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2145506380]
+shape = SubResource("BoxShape3D_modular_block")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=477765289]
+mesh = SubResource("BoxMesh_modular_block")

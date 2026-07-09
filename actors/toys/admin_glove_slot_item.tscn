@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://gybvw4biejr1"]
+
+[ext_resource type="Script" path="res://actors/toys/admin_glove_slot_item.gd" id="1_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_glove"]
+size = Vector3(0.72, 0.28, 0.52)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cuff"]
+albedo_color = Color(0.18, 0.12, 0.08, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_palm"]
+albedo_color = Color(1, 0.78, 0.18, 1)
+roughness = 0.62
+
+[sub_resource type="BoxMesh" id="BoxMesh_cuff"]
+size = Vector3(0.72, 0.28, 0.52)
+
+[sub_resource type="SphereMesh" id="SphereMesh_palm"]
+radius = 0.26
+height = 0.52
+
+[node name="AdminGloveSlotItem" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_script")
+glove_id = "junk_gather_glove"
+metadata/gear_key = "junk_gather_glove"
+metadata/tool_key = "junk_gather_glove"
+metadata/definition_id = "junk_gather_glove"
+metadata/label = "Junk Gather Glove"
+metadata/kind = "gear"
+metadata/category = "gear"
+metadata/tags = Array[String](["gear", "glove", "junk_gathering", "scoop", "can_be_picked_up"])
+metadata/interactions = Array[String](["inspect", "equip"])
+metadata/gear_slot = "glove"
+metadata/tool = "junk_gather_glove"
+metadata/unlocks = Array[String](["junk_scoop"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_glove")
+
+[node name="Cuff" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_cuff")
+mesh = SubResource("BoxMesh_cuff")
+
+[node name="Palm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.82, 0, 0, 0, 1, 0, 0.34, 0)
+material_override = SubResource("StandardMaterial3D_palm")
+mesh = SubResource("SphereMesh_palm")

@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bo31p0botrchn"]
+
+[ext_resource type="Script" uid="uid://6ute46eb7y1s" path="res://actors/toys/mushroom_torch.gd" id="1_mushroom_torch"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mushroom_torch"]
+friction = 2.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mushroom_torch"]
+radius = 0.18
+height = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stem"]
+albedo_color = Color(0.62, 0.76, 0.66, 1)
+roughness = 0.7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_stem"]
+radius = 0.035
+height = 0.38
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+shading_mode = 0
+albedo_color = Color(0.45, 1, 0.78, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_cap"]
+radius = 0.12
+height = 0.24
+
+[node name="SeafoamGlowMushroom" type="RigidBody3D" unique_id=998763026]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_mushroom_torch")
+gravity_scale = 5.102041
+linear_damp = 2.5
+angular_damp = 8.0
+script = ExtResource("1_mushroom_torch")
+metadata/tool_key = "mushroom_torch"
+metadata/label = "Seafoam Glow Mushroom x1"
+metadata/kind = "mushroom_torch"
+metadata/category = "tools"
+metadata/tags = ["tool", "fog", "mushroom_torch"]
+metadata/interactions = ["inspect", "equip"]
+metadata/tool = "mushroom_torch"
+metadata/charges = 1
+metadata/max_charges = 5
+metadata/held_fog_clear_enabled = true
+metadata/held_fog_clear_radius = 40
+metadata/held_fog_clear_density = 0.13
+metadata/held_fog_clear_edge_fade = 0.85
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=694135045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19142438, 0)
+shape = SubResource("CapsuleShape3D_mushroom_torch")
+
+[node name="Mushroom1" type="Node3D" parent="." unique_id=154413247]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="Mushroom1" unique_id=521637503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+material_override = SubResource("StandardMaterial3D_stem")
+mesh = SubResource("CapsuleMesh_stem")
+
+[node name="Cap" type="MeshInstance3D" parent="Mushroom1" unique_id=596682478]
+transform = Transform3D(1.15, 0, 0, 0, 0.65, 0, 0, 0, 1.15, 0, 0.34, 0)
+material_override = SubResource("StandardMaterial3D_glow")
+mesh = SubResource("SphereMesh_cap")

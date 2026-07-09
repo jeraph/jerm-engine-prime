@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dg7oypobypv5t"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sdwpr"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_7wlai"]
+
+[node name="Arm" type="Node3D" unique_id=1163205207]
+
+[node name="Arm1" type="MeshInstance3D" parent="." unique_id=561769901]
+mesh = SubResource("CapsuleMesh_sdwpr")
+
+[node name="Arm_Elbow" type="MeshInstance3D" parent="Arm1" unique_id=1611993139]
+transform = Transform3D(1, 0, 0, 0, -0.25747007, 0.9662863, 0, -0.9662863, -0.25747007, 0, -1, 0)
+mesh = SubResource("SphereMesh_7wlai")
+
+[node name="Arm2" type="MeshInstance3D" parent="Arm1/Arm_Elbow" unique_id=951044827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("CapsuleMesh_sdwpr")

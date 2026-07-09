@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="VisualProfile" format=3 uid="uid://bier7cdwersy6"]
+
+[ext_resource type="Script" uid="uid://ctuoatjdskvc4" path="res://profiles/visual_profile.gd" id="1_visual"]
+
+[resource]
+script = ExtResource("1_visual")
+color = Color(0.6447043, 0.42088416, 0.7422702, 1)

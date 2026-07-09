@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dmlr2yx22ltcj"]
+
+[ext_resource type="Script" path="res://TEST_ENVIRONMENT/limb_animation_workbench.gd" id="1_limb_workbench"]
+
+[sub_resource type="Environment" id="Environment_limb_workbench"]
+background_mode = 1
+background_color = Color(0.045, 0.048, 0.055, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.65, 0.7, 0.78, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_joint"]
+albedo_color = Color(0.92, 0.92, 0.86, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_joint"]
+radius = 1.0
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_upper"]
+albedo_color = Color(0.95, 0.58, 0.28, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_segment"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lower"]
+albedo_color = Color(0.32, 0.72, 0.95, 1)
+
+[node name="LimbAnimationWorkbench" type="Node3D" unique_id=2028403276]
+script = ExtResource("1_limb_workbench")
+wrist_telescope = 0.0
+animation_length_frames = 29
+loop_animation = true
+template_text = "0f_0s_ease_in_out_cubic_1f_0s_0f_0o_ease_in_out_cubic_1f_0o_0f_0t_ease_in_out_cubic_1f_0t"
+current_frame = 0.9544133333168425
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=803106006]
+environment = SubResource("Environment_limb_workbench")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=397918010]
+transform = Transform3D(0.819152, -0.286788, 0.496732, 0, 0.866025, 0.5, -0.573576, -0.409576, 0.709406, 0, 4, 3)
+light_energy = 1.6
+
+[node name="PreviewRoot" type="Node3D" parent="." unique_id=4565801]
+
+[node name="Shoulder" type="Node3D" parent="PreviewRoot" unique_id=1476104352]
+
+[node name="ShoulderBall" type="MeshInstance3D" parent="PreviewRoot/Shoulder" unique_id=1097698762]
+transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_joint")
+mesh = SubResource("SphereMesh_joint")
+
+[node name="UpperArm" type="MeshInstance3D" parent="PreviewRoot/Shoulder" unique_id=906786966]
+transform = Transform3D(0.59999996, 0.13856407, 0, -1.0392306, 0.07999999, 0, 0, 0, 0.16, 0.3, -0.51961523, 0)
+material_override = SubResource("StandardMaterial3D_upper")
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Elbow" type="Node3D" parent="PreviewRoot/Shoulder" unique_id=1194075634]
+transform = Transform3D(0.14285715, -0.9897433, 0, 0.9897433, 0.14285715, 0, 0, 0, 1, 0.6, -1.0392305, 0)
+
+[node name="ElbowBall" type="MeshInstance3D" parent="PreviewRoot/Shoulder/Elbow" unique_id=1290520027]
+transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_joint")
+mesh = SubResource("SphereMesh_joint")
+
+[node name="LowerArm" type="MeshInstance3D" parent="PreviewRoot/Shoulder/Elbow" unique_id=185878127]
+transform = Transform3D(1.05, 0, 0, 0, 0.16, 0, 0, 0, 0.16, 0.525, 0, 0)
+material_override = SubResource("StandardMaterial3D_lower")
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Wrist" type="Node3D" parent="PreviewRoot/Shoulder/Elbow" unique_id=230145861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0, 0)
+
+[node name="WristBall" type="MeshInstance3D" parent="PreviewRoot/Shoulder/Elbow/Wrist" unique_id=600020442]
+transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_joint")
+mesh = SubResource("SphereMesh_joint")
+
+[node name="Hand" type="MeshInstance3D" parent="PreviewRoot/Shoulder/Elbow/Wrist" unique_id=1315356942]
+transform = Transform3D(0.45, 0, 0, 0, 0.16, 0, 0, 0, 0.16, 0.225, 0, 0)
+material_override = SubResource("StandardMaterial3D_upper")
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=673281747]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 1.1, 1.2, 4.2)
+current = true

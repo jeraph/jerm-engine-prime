@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StackableProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://profiles/stackable_profile.gd" id="1_stackable_profile"]
+
+[resource]
+script = ExtResource("1_stackable_profile")
+key = "basic_stackable_sphere"
+label = "Basic Stackable Sphere"
+shape = "sphere"
+color = Color(0.76, 0.48, 0.48, 1)
+prop_scale = Vector3(0.42, 0.42, 0.42)
+mass = 1.8
+friction = 4.5
+bounce = 0.05
+linear_damp = 2.5
+angular_damp = 5.5

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ForceProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://profiles/force_profile.gd" id="1_force"]
+
+[resource]
+script = ExtResource("1_force")
+mode = "push"
+strength = 8.0

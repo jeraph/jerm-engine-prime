@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DeliveryProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://profiles/delivery_profile.gd" id="1_delivery"]
+
+[resource]
+script = ExtResource("1_delivery")
+delivery_kind = "hitscan"
+use_gravity_delivery = false
+speed = 0.0
+up_boost = 0.0
+range = 80.0
+lifetime = 0.1
+spread_count = 1
+spread_degrees = 0.0

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dmp0kjr8g7w2d"]
+
+[ext_resource type="Script" path="res://actors/modular/proto_storage_chest.gd" id="1_chest"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chest"]
+albedo_color = Color(0.45, 0.24, 0.08, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lid"]
+albedo_color = Color(0.58, 0.32, 0.1, 1)
+roughness = 0.75
+
+[node name="ProtoStorageChest" type="Node3D"]
+script = ExtResource("1_chest")
+metadata/label = "Proto Storage Chest"
+metadata/kind = "proto_storage_chest"
+metadata/category = "structure"
+metadata/tags = Array[String](["proto_storage_chest", "storage", "structure", "can_stand_on"])
+metadata/interactions = Array[String](["inspect", "walk_on"])
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="FloorCollision" type="CollisionShape3D" parent="Body"]
+
+[node name="FrontCollision" type="CollisionShape3D" parent="Body"]
+
+[node name="BackCollision" type="CollisionShape3D" parent="Body"]
+
+[node name="LeftCollision" type="CollisionShape3D" parent="Body"]
+
+[node name="RightCollision" type="CollisionShape3D" parent="Body"]
+
+[node name="FloorMesh" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_chest")
+
+[node name="FrontWallMesh" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_chest")
+
+[node name="BackWallMesh" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_chest")
+
+[node name="LeftWallMesh" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_chest")
+
+[node name="RightWallMesh" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_chest")
+
+[node name="LidHinge" type="Node3D" parent="."]
+
+[node name="LidBody" type="StaticBody3D" parent="LidHinge"]
+metadata/label = "Proto Storage Chest Lid"
+metadata/kind = "storage_lid"
+metadata/category = "structure"
+metadata/tags = ["storage", "lid", "openable"]
+metadata/interactions = Array[String](["inspect", "button"])
+
+[node name="LidCollision" type="CollisionShape3D" parent="LidHinge/LidBody"]
+
+[node name="LidMesh" type="MeshInstance3D" parent="LidHinge/LidBody"]
+material_override = SubResource("StandardMaterial3D_lid")

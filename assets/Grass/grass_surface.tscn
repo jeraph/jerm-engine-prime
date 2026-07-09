@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://n6gqfknyon6x"]
+
+[ext_resource type="Script" uid="uid://2vxfdvks3kue" path="res://assets/Grass/grass_surface.gd" id="1_grass_surface"]
+[ext_resource type="Material" uid="uid://bra6ug2wjmj0j" path="res://assets/Grass/src/materials/grass_01/grass_ground_01.tres" id="2_ground_material"]
+[ext_resource type="PackedScene" path="res://assets/Grass/dynamic_grass_patch.tscn" id="3_dynamic_grass_patch"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_87quk"]
+size = Vector3(40, 0.25, 40)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fvd4x"]
+size = Vector2(40, 40)
+
+[node name="GrassSurface" type="StaticBody3D" unique_id=1978299406]
+script = ExtResource("1_grass_surface")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2147109944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+shape = SubResource("BoxShape3D_87quk")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=2060069096]
+material_override = ExtResource("2_ground_material")
+mesh = SubResource("PlaneMesh_fvd4x")
+
+[node name="DynamicGrassPatch" parent="." unique_id=139957460 instance=ExtResource("3_dynamic_grass_patch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06906892, 0)
+limit_to_surface = true

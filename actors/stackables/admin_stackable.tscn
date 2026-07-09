@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://actors/stackables/admin_stackable.gd" id="1_admin_stackable"]
+[ext_resource type="Resource" path="res://profiles/stackables/basic_stackable_box.tres" id="2_basic_stackable_box"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_admin_stackable"]
+friction = 5.0
+
+[node name="AdminStackable" type="RigidBody3D"]
+collision_layer = 10
+collision_mask = 7
+physics_material_override = SubResource("PhysicsMaterial_admin_stackable")
+mass = 3.0
+linear_damp = 3.0
+angular_damp = 8.0
+script = ExtResource("1_admin_stackable")
+profile = ExtResource("2_basic_stackable_box")
+metadata/stackable_key = "basic_stackable_box"
+metadata/label = "Basic Stackable Box"
+metadata/kind = "stackable_world_prop"
+metadata/category = "world_props"
+metadata/tags = Array[String](["basic", "stackable", "world_prop", "can_stand_on"])
+metadata/interactions = Array[String](["inspect"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

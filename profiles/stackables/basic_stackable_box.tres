@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StackableProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://profiles/stackable_profile.gd" id="1_stackable_profile"]
+
+[resource]
+script = ExtResource("1_stackable_profile")
+key = "basic_stackable_box"
+label = "Basic Stackable Box"
+tags = Array[String](["basic", "stackable", "world_prop", "can_stand_on"])
+shape = "box"
+color = Color(0.46, 0.66, 0.72, 1)
+prop_scale = Vector3(0.8, 0.8, 0.8)
+mass = 4.0
+friction = 8.0
+linear_damp = 4.0
+angular_damp = 10.0

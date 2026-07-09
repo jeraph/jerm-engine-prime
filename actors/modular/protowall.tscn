@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c4kjgelu0r4u7"]
+
+[ext_resource type="Script" path="res://actors/modular/protowall.gd" id="1_wall"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15vof"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+
+[node name="ProtoWall" type="StaticBody3D" unique_id=1203073103]
+script = ExtResource("1_wall")
+metadata/label = "ProtoWall"
+metadata/kind = "protowall"
+metadata/category = "structure"
+metadata/tags = Array[String](["protowall", "wall", "structure", "can_stand_on"])
+metadata/interactions = Array[String](["inspect", "walk_on"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=416198673]
+transform = Transform3D(20, 0, 0, 0, 8, 0, 0, 0, 0.5, 0, 4, 0)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=567480401]
+transform = Transform3D(20, 0, 0, 0, 8, 0, 0, 0, 0.5, 0, 4, 0)
+material_override = SubResource("StandardMaterial3D_15vof")
+mesh = SubResource("BoxMesh_wall")

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DeliveryProfile" format=3 uid="uid://cboolgkj6i3hn"]
+
+[ext_resource type="Script" uid="uid://fl7th4x81iu4" path="res://profiles/delivery_profile.gd" id="1_delivery"]
+
+[resource]
+script = ExtResource("1_delivery")
+gravity_scale = 2.0

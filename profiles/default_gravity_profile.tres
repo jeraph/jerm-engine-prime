@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GravityProfile" format=3 uid="uid://cmf6wqcbupmth"]
+
+[ext_resource type="Script" uid="uid://dqg6lh8wts7jb" path="res://profiles/gravity_profile.gd" id="1_gravity"]
+
+[resource]
+script = ExtResource("1_gravity")
+projectile_gravity_strength = 25.0
+projectile_gravity_scale = 2.0
