@@ -48,7 +48,7 @@ func update_melee(
 	if preview_root == null:
 		return
 
-	var equipped: Node = hotbar_gadget.get_up_to_bat_item() as Node
+	var equipped: Node = hotbar_gadget.get_active_item() as Node
 
 	if not is_melee_weapon(equipped):
 		reset_runtime_state()

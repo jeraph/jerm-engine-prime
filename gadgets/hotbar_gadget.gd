@@ -89,10 +89,10 @@ func equip_looked_at(inspector_gadget, camera: Camera3D, exclude := [], aim_gadg
 		))
 		return false
 
-	return equip_direct(target)
+	return store_item(target)
 
 
-func equip_direct(target) -> bool:
+func store_item(target) -> bool:
 
 	ensure_slots()
 
@@ -128,6 +128,11 @@ func equip_direct(target) -> bool:
 	return true
 
 
+func equip_direct(target) -> bool:
+
+	return store_item(target)
+
+
 func can_store_item(target) -> bool:
 
 	ensure_slots()
@@ -158,7 +163,7 @@ func get_store_blocker(target) -> String:
 	return "HotbarGadget has no blocker"
 
 
-func drop_up_to_bat(camera: Camera3D):
+func drop_active_item(camera: Camera3D):
 
 	ensure_slots()
 
@@ -201,6 +206,12 @@ func drop_up_to_bat(camera: Camera3D):
 
 	up_to_bat_slot = -1
 	changed.emit()
+
+
+func drop_up_to_bat(camera: Camera3D):
+
+	drop_active_item(camera)
+
 
 func use_selected(
 	inspector_gadget,
@@ -248,7 +259,7 @@ func use_selected(
 	)
 
 
-func get_up_to_bat_item():
+func get_active_item():
 
 	ensure_slots()
 
@@ -256,6 +267,11 @@ func get_up_to_bat_item():
 		return null
 
 	return slots[up_to_bat_slot]
+
+
+func get_up_to_bat_item():
+
+	return get_active_item()
 
 func find_first_empty_slot():
 

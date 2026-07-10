@@ -225,7 +225,7 @@ func _input(event):
 
 		if (
 			melee_weapon_gadget != null
-			and melee_weapon_gadget.is_melee_weapon($HotbarGadget.get_up_to_bat_item())
+			and melee_weapon_gadget.is_melee_weapon($HotbarGadget.get_active_item())
 		):
 			melee_weapon_gadget.begin_primary(equipped_preview_root, $AimGadget)
 			return
@@ -312,7 +312,7 @@ func begin_free_aim_for_current_tool():
 
 	if (
 		melee_weapon_gadget != null
-		and melee_weapon_gadget.is_melee_weapon($HotbarGadget.get_up_to_bat_item())
+		and melee_weapon_gadget.is_melee_weapon($HotbarGadget.get_active_item())
 	):
 		var marker: Node3D = get_equipped_preview_marker("RMB_Position")
 
@@ -495,7 +495,7 @@ func handle_interaction_input(event):
 				animate_one_hand_pickup()
 
 		KEY_G:
-			$HotbarGadget.drop_up_to_bat($Camera3D)
+			$HotbarGadget.drop_active_item($Camera3D)
 
 
 func _physics_process(delta):
@@ -674,7 +674,7 @@ func update_free_look_camera_rotation_from_gadget():
 
 func get_up_to_bat_item():
 
-	return $HotbarGadget.get_up_to_bat_item()
+	return $HotbarGadget.get_active_item()
 
 
 func sync_equipped_view_from_gadget():
@@ -955,7 +955,7 @@ func update_equipped_item_hands(delta: float):
 	var melee_weapon_gadget: MeleeWeaponGadget = (
 		get_node_or_null("MeleeWeaponGadget") as MeleeWeaponGadget
 	)
-	var equipped: Node = $HotbarGadget.get_up_to_bat_item() as Node
+	var equipped: Node = $HotbarGadget.get_active_item() as Node
 	var is_melee_weapon := (
 		melee_weapon_gadget != null
 		and melee_weapon_gadget.is_melee_weapon(equipped)
@@ -1118,7 +1118,7 @@ func sync_equipped_view():
 	ensure_equipped_fog()
 	clear_equipped_preview()
 
-	var equipped = $HotbarGadget.get_up_to_bat_item()
+	var equipped = $HotbarGadget.get_active_item()
 
 	if equipped == null:
 		equipped_preview_root.visible = false

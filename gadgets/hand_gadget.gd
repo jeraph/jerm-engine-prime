@@ -206,7 +206,7 @@ func activate_held(hotbar_gadget) -> bool:
 		reset_wheel_throw_windup()
 		remove_placement_column()
 		restore_held_physics(target)
-		return hotbar_gadget.equip_direct(target)
+		return hotbar_gadget.store_item(target)
 
 	if IdentityGadget.has_interaction(target, "collect"):
 		GoblinConsole.say(str(

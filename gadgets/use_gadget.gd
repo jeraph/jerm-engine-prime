@@ -24,7 +24,7 @@ func use_active_item(
 	if hotbar_gadget.is_hands_up_to_bat():
 		return
 
-	var equipped = hotbar_gadget.get_up_to_bat_item()
+	var equipped = hotbar_gadget.get_active_item()
 
 	if equipped == null:
 		return

@@ -166,7 +166,7 @@ func fulfill_request(request: Dictionary, hotbar_gadget) -> bool:
 
 	var target: Node = request["target"]
 
-	if hotbar_gadget != null and hotbar_gadget.equip_direct(target):
+	if hotbar_gadget != null and hotbar_gadget.store_item(target):
 		GoblinConsole.say("[QUACKTION] Sequence complete")
 		return true
 
