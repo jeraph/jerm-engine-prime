@@ -93,7 +93,7 @@ func has_glove_tool(tool_key: String) -> bool:
 		if get_tool_key(item) == tool_key:
 			return true
 
-		var unlocks: Array = IdentityGadget.get_meta_or(item, "unlocks", [])
+		var unlocks: Array = IdentityGadget.get_unlocks(item)
 
 		if unlocks.has(tool_key):
 			return true
@@ -104,19 +104,19 @@ func has_glove_tool(tool_key: String) -> bool:
 func is_gear_item(target) -> bool:
 
 	return (
-		IdentityGadget.has_interaction(target, "equip")
+		IdentityGadget.can_equip(target)
 		and get_gear_slot(target) != ""
 	)
 
 
 func get_gear_slot(target) -> String:
 
-	return str(IdentityGadget.get_meta_or(target, "gear_slot", ""))
+	return IdentityGadget.get_gear_slot(target)
 
 
 func get_tool_key(target) -> String:
 
-	return str(IdentityGadget.get_meta_or(target, "tool", IdentityGadget.get_key(target)))
+	return IdentityGadget.get_tool_key(target)
 
 
 func is_within_gear_pickup_distance(target, camera: Camera3D) -> bool:

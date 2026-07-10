@@ -195,6 +195,54 @@ static func get_reaction_tags(node) -> Array:
 	return get_meta_or(node, "reaction_tags", [])
 
 
+static func get_tool_key(node) -> String:
+
+	if node == null:
+		return "none"
+
+	return str(get_meta_or(node, "tool", get_content_key(node)))
+
+
+static func get_gear_slot(node) -> String:
+
+	return str(get_meta_or(node, "gear_slot", ""))
+
+
+static func get_unlocks(node) -> Array:
+
+	return get_meta_or(node, "unlocks", [])
+
+
+static func is_tool(node, tool_key: String) -> bool:
+
+	return get_tool_key(node) == tool_key
+
+
+static func is_mushroom_torch(node) -> bool:
+
+	return is_tool(node, "mushroom_torch")
+
+
+static func is_melee_weapon(node) -> bool:
+
+	return is_tool(node, "melee_weapon")
+
+
+static func can_collect(node) -> bool:
+
+	return has_interaction(node, "collect")
+
+
+static func can_equip(node) -> bool:
+
+	return can(node, ItemBook.ACTION_EQUIP)
+
+
+static func can_pickup(node) -> bool:
+
+	return can(node, ItemBook.ACTION_PICKUP) or can_equip(node)
+
+
 static func get_identity_packet(node) -> Dictionary:
 
 	if node == null:

@@ -131,7 +131,5 @@ func reset_runtime_state():
 func is_melee_weapon(equipped) -> bool:
 
 	return (
-		equipped != null
-		and equipped.has_meta("tool")
-		and equipped.get_meta("tool") == "melee_weapon"
+		IdentityGadget.is_melee_weapon(equipped)
 	)

@@ -264,7 +264,7 @@ func can_hold(target) -> bool:
 		and target.is_inside_tree()
 		and (
 			IdentityGadget.has_interaction(target, "inspect")
-			or IdentityGadget.can(target, ItemBook.ACTION_PICKUP)
+			or IdentityGadget.can_pickup(target)
 		)
 		and is_within_interact_distance(target)
 	)

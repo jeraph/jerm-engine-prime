@@ -78,11 +78,11 @@ func equip_looked_at(inspector_gadget, camera: Camera3D, exclude := [], aim_gadg
 		))
 		return false
 
-	if IdentityGadget.has_interaction(target, "collect"):
+	if IdentityGadget.can_collect(target):
 		collect(target)
 		return true
 
-	if not IdentityGadget.has_interaction(target, "equip"):
+	if not IdentityGadget.can_equip(target):
 		GoblinConsole.say(str(
 			"[HOTBAR GADGET] Cannot pick up ",
 			IdentityGadget.get_label(target)
@@ -99,10 +99,10 @@ func equip_direct(target) -> bool:
 	if target == null:
 		return false
 
-	if not IdentityGadget.has_interaction(target, "equip"):
+	if not IdentityGadget.can_equip(target):
 		return false
 
-	if get_meta_or(target, "tool", "") == "mushroom_torch":
+	if IdentityGadget.is_mushroom_torch(target):
 		return equip_mushroom_torch(target)
 
 	var empty_slot = find_first_empty_slot()
@@ -135,7 +135,7 @@ func can_store_item(target) -> bool:
 	if target == null:
 		return false
 
-	if not IdentityGadget.has_interaction(target, "equip"):
+	if not IdentityGadget.can_equip(target):
 		return false
 
 	return find_first_empty_slot() != -1
@@ -146,7 +146,7 @@ func get_store_blocker(target) -> String:
 	if target == null:
 		return "No item was offered to HotbarGadget"
 
-	if not IdentityGadget.has_interaction(target, "equip"):
+	if not IdentityGadget.can_equip(target):
 		return str(
 			IdentityGadget.get_label(target),
 			" does not support equip"
@@ -233,7 +233,7 @@ func use_selected(
 		IdentityGadget.get_key(equipped)
 	))
 
-	if get_meta_or(equipped, "tool", "") == "mushroom_torch":
+	if IdentityGadget.is_mushroom_torch(equipped):
 		place_mushroom_torch(equipped, camera, exclude, aim_gadget)
 		return
 
@@ -341,7 +341,7 @@ func add_mushroom_torch_charges_to_existing_stacks(incoming_charges: int) -> int
 		if item == null:
 			continue
 
-		if get_meta_or(item, "tool", "") != "mushroom_torch":
+		if not IdentityGadget.is_mushroom_torch(item):
 			continue
 
 		var current_charges: int = int(get_meta_or(item, "charges", 0))
