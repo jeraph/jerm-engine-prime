@@ -334,16 +334,15 @@ func get_free_aim_hold_position(camera: Camera3D, aim_gadget) -> Vector3:
 	if not was_using_free_aim:
 		begin_placement_column(camera, aim_gadget)
 
-	var camera_right := camera.global_transform.basis.x.normalized()
-	var cursor_delta := get_placement_column_cursor_delta(camera, aim_gadget)
-	var viewport_size := camera.get_viewport().get_visible_rect().size
-	var world_scale := get_screen_world_scale(camera, viewport_size)
-	var horizontal_offset: float = cursor_delta.x * world_scale.x * free_aim_drag_sensitivity
-	var vertical_offset: float = -cursor_delta.y * world_scale.y * free_aim_drag_sensitivity
-	var target_position := (
-		placement_column_anchor
-		+ camera_right * horizontal_offset
-		+ Vector3.UP * vertical_offset
+	var aim_origin: Vector3 = get_aim_origin(camera, aim_gadget)
+	var aim_direction: Vector3 = get_aim_direction(camera, aim_gadget)
+
+	if aim_direction.length() <= 0.01:
+		aim_direction = -camera.global_transform.basis.z
+
+	var target_position: Vector3 = (
+		aim_origin
+		+ aim_direction.normalized() * hold_distance
 	)
 
 	update_placement_column(target_position)

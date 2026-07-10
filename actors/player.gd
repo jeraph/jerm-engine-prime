@@ -58,8 +58,6 @@ const MOUSE_SENSITIVITY = 0.003
 @export var equipped_movement_offset := Vector3(0.12, 0.0, 0.08)
 @export_range(0.0, 40.0, 0.5) var equipped_movement_follow_speed := 18.0
 @export_range(0.01, 0.5, 0.01) var equipped_hand_movement_delay := 0.1
-@export var equipped_use_charge_time := 2.0
-@export var equipped_hip_charge_throw_multiplier := 1.35
 
 # ==================================================
 # STATE
@@ -99,9 +97,6 @@ var scoop_left_hand_base_position := Vector3.ZERO
 var scoop_right_hand_base_position := Vector3.ZERO
 var equipped_view_movement_offset := Vector3.ZERO
 var equipped_hand_movement_offset := Vector3.ZERO
-var is_charging_equipped_use := false
-var equipped_use_charge_timer := 0.0
-var has_reported_max_equipped_charge := false
 
 # ==================================================
 # ENGINE
@@ -166,10 +161,6 @@ func _input(event):
 		and event.button_index == MOUSE_BUTTON_LEFT
 	):
 		if not event.pressed:
-			if is_charging_equipped_use:
-				release_equipped_use_charge()
-				return
-
 			var hand_gadget = get_node_or_null("HandGadget")
 			var wall_traversal_gadget = get_node_or_null("WallTraversalGadget")
 
@@ -239,7 +230,7 @@ func _input(event):
 			melee_weapon_gadget.begin_primary(equipped_preview_root, $AimGadget)
 			return
 
-		begin_equipped_use_charge()
+		use_equipped_item()
 
 	if event is InputEventMouseButton and event.pressed:
 		var hand_gadget = get_node_or_null("HandGadget")
@@ -379,7 +370,7 @@ func get_equipped_preview_marker(marker_name: String) -> Node3D:
 	return equipped_preview_root.find_child(marker_name, true, false) as Node3D
 
 
-func begin_equipped_use_charge():
+func use_equipped_item():
 
 	if $HotbarGadget.is_hands_up_to_bat():
 		return
@@ -387,96 +378,12 @@ func begin_equipped_use_charge():
 	if $HotbarGadget.get_up_to_bat_item() == null:
 		return
 
-	is_charging_equipped_use = true
-	equipped_use_charge_timer = 0.0
-	has_reported_max_equipped_charge = false
-	GoblinConsole.say("[CHARGE] Charging")
-
-
-func update_equipped_use_charge(delta: float):
-
-	if not is_charging_equipped_use:
-		return
-
-	if $HotbarGadget.is_hands_up_to_bat() or $HotbarGadget.get_up_to_bat_item() == null:
-		cancel_equipped_use_charge()
-		return
-
-	equipped_use_charge_timer = minf(
-		equipped_use_charge_timer + delta,
-		equipped_use_charge_time
-	)
-
-	if (
-		not has_reported_max_equipped_charge
-		and equipped_use_charge_timer >= equipped_use_charge_time
-	):
-		has_reported_max_equipped_charge = true
-		GoblinConsole.say("[CHARGE] Max Charged")
-
-
-func release_equipped_use_charge():
-
-	var charge_multiplier := get_equipped_use_charge_multiplier()
-	var delivery_blend := get_equipped_delivery_blend()
-	is_charging_equipped_use = false
-	equipped_use_charge_timer = 0.0
-	has_reported_max_equipped_charge = false
-
 	$HotbarGadget.use_selected(
 		$InspectorGadget,
 		$Camera3D,
 		[self],
 		$AimGadget,
-		get_equipped_launch_origin_from_gadget(),
-		charge_multiplier,
-		delivery_blend
-	)
-
-
-func cancel_equipped_use_charge(report_cancel := true):
-
-	if not is_charging_equipped_use:
-		return
-
-	is_charging_equipped_use = false
-	equipped_use_charge_timer = 0.0
-	has_reported_max_equipped_charge = false
-
-	if report_cancel:
-		GoblinConsole.say("[CHARGE] Cancelled")
-
-
-func get_equipped_use_charge_multiplier() -> float:
-
-	if $AimGadget.is_free_aim:
-		return 1.0
-
-	var charge_ratio := 1.0
-
-	if equipped_use_charge_time > 0.0:
-		charge_ratio = clampf(
-			equipped_use_charge_timer / equipped_use_charge_time,
-			0.0,
-			1.0
-		)
-
-	return lerpf(
-		1.0,
-		equipped_hip_charge_throw_multiplier,
-		charge_ratio
-	)
-
-
-func get_equipped_delivery_blend() -> float:
-
-	if equipped_use_charge_time <= 0.0:
-		return 1.0
-
-	return clampf(
-		equipped_use_charge_timer / equipped_use_charge_time,
-		0.0,
-		1.0
+		get_equipped_launch_origin_from_gadget()
 	)
 
 
@@ -506,23 +413,18 @@ func handle_interaction_input(event):
 	match event.physical_keycode:
 
 		KEY_1:
-			cancel_equipped_use_charge()
 			$HotbarGadget.select_slot(1)
 
 		KEY_2:
-			cancel_equipped_use_charge()
 			$HotbarGadget.select_slot(2)
 
 		KEY_3:
-			cancel_equipped_use_charge()
 			$HotbarGadget.select_slot(3)
 
 		KEY_4:
-			cancel_equipped_use_charge()
 			$HotbarGadget.select_slot(4)
 
 		KEY_5:
-			cancel_equipped_use_charge()
 			$HotbarGadget.select_slot(5)
 
 		KEY_E:
@@ -586,7 +488,6 @@ func handle_interaction_input(event):
 				animate_one_hand_pickup()
 
 		KEY_G:
-			cancel_equipped_use_charge()
 			$HotbarGadget.drop_up_to_bat($Camera3D)
 
 
@@ -616,7 +517,6 @@ func _physics_process(delta):
 		)
 
 	update_scoop_hand_animation(delta)
-	update_equipped_use_charge(delta)
 
 	var melee_weapon_gadget = get_node_or_null("MeleeWeaponGadget")
 
