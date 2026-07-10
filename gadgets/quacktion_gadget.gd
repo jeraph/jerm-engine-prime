@@ -14,7 +14,8 @@ func request_interaction(
 
 	GoblinConsole.say("[QUACKTION] Player pressed E")
 
-	var target = inspector_gadget.peek(
+	var target: Node = find_target(
+		inspector_gadget,
 		camera,
 		exclude,
 		aim_gadget
@@ -32,22 +33,11 @@ func request_interaction(
 		))
 		return false
 
-	var request := build_request(actor, target)
-	var definition_id: String = request["definition_id"]
-	var intents: Array = request["intents"]
-	var identity: Dictionary = request["identity"]
-
-	GoblinConsole.say(str(
-		"[QUACKTION] Target found: ",
-		identity["label"],
-		" | definition=",
-		definition_id,
-		" | content=",
-		identity["content_key"]
-	))
+	var request: Dictionary = build_request(actor, target)
+	announce_request(request)
 
 	GoblinConsole.say("[QUACKTION] Asking blockers...")
-	var blockers := gather_blockers(request, hotbar_gadget)
+	var blockers: Array = gather_blockers(request, hotbar_gadget)
 
 	if not blockers.is_empty():
 		for blocker in blockers:
@@ -57,39 +47,28 @@ func request_interaction(
 
 	GoblinConsole.say("[QUACKTION] No blockers")
 	GoblinConsole.say("[QUACKTION] Asking participants...")
+	var participants: Array = gather_participants(request, hotbar_gadget)
 
-	if intents.is_empty():
-		GoblinConsole.say(str(
-			"[",
-			identity["label"].to_upper(),
-			"] I care, but I do not have a useful intent yet"
-		))
-		return false
-
-	GoblinConsole.say(str(
-		"[",
-		identity["label"].to_upper(),
-		"] I care. For this interaction, I can ",
-		intents
-	))
-
-	if hotbar_gadget != null and hotbar_gadget.can_store_item(target):
-		GoblinConsole.say(str(
-			"[HOTBAR GADGET] I care. I can store ",
-			identity["label"]
-		))
-	else:
-		GoblinConsole.say("[QUACKTION] No system can fulfill this yet")
+	if participants.is_empty():
 		return false
 
 	GoblinConsole.say("[QUACKTION] Approved. Please proceed.")
 
-	if hotbar_gadget.equip_direct(target):
-		GoblinConsole.say("[QUACKTION] Sequence complete")
-		return true
+	return fulfill_request(request, hotbar_gadget)
 
-	GoblinConsole.say("[QUACKTION] Sequence failed during fulfillment")
-	return false
+
+func find_target(
+	inspector_gadget,
+	camera: Camera3D,
+	exclude := [],
+	aim_gadget = null
+):
+
+	return inspector_gadget.peek(
+		camera,
+		exclude,
+		aim_gadget
+	)
 
 
 func build_request(actor, target) -> Dictionary:
@@ -109,10 +88,24 @@ func build_request(actor, target) -> Dictionary:
 	}
 
 
+func announce_request(request: Dictionary):
+
+	var identity: Dictionary = request["identity"]
+
+	GoblinConsole.say(str(
+		"[QUACKTION] Target found: ",
+		identity["label"],
+		" | definition=",
+		request["definition_id"],
+		" | content=",
+		identity["content_key"]
+	))
+
+
 func gather_blockers(request: Dictionary, hotbar_gadget) -> Array:
 
 	var blockers: Array = []
-	var target = request["target"]
+	var target: Node = request["target"]
 
 	if (
 		request["intents"].has(ItemBook.ACTION_EQUIP)
@@ -124,6 +117,61 @@ func gather_blockers(request: Dictionary, hotbar_gadget) -> Array:
 			blockers.append(hotbar_gadget.get_store_blocker(target))
 
 	return blockers
+
+
+func gather_participants(request: Dictionary, hotbar_gadget) -> Array:
+
+	var participants: Array = []
+	var identity: Dictionary = request["identity"]
+	var intents: Array = request["intents"]
+	var target: Node = request["target"]
+
+	if intents.is_empty():
+		GoblinConsole.say(str(
+			"[",
+			identity["label"].to_upper(),
+			"] I care, but I do not have a useful intent yet"
+		))
+		return participants
+
+	GoblinConsole.say(str(
+		"[",
+		identity["label"].to_upper(),
+		"] I care. For this interaction, I can ",
+		intents
+	))
+	participants.append({
+		"name": identity["label"],
+		"role": "target_item",
+		"intents": intents,
+	})
+
+	if hotbar_gadget != null and hotbar_gadget.can_store_item(target):
+		GoblinConsole.say(str(
+			"[HOTBAR GADGET] I care. I can store ",
+			identity["label"]
+		))
+		participants.append({
+			"name": "HotbarGadget",
+			"role": "storage",
+			"intents": [ItemBook.ACTION_EQUIP],
+		})
+	else:
+		GoblinConsole.say("[QUACKTION] No system can fulfill this yet")
+
+	return participants
+
+
+func fulfill_request(request: Dictionary, hotbar_gadget) -> bool:
+
+	var target: Node = request["target"]
+
+	if hotbar_gadget != null and hotbar_gadget.equip_direct(target):
+		GoblinConsole.say("[QUACKTION] Sequence complete")
+		return true
+
+	GoblinConsole.say("[QUACKTION] Sequence failed during fulfillment")
+	return false
 
 
 func is_within_interact_distance(target, camera: Camera3D) -> bool:
