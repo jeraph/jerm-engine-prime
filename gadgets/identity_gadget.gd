@@ -236,6 +236,39 @@ static func has_interaction(node, interaction: String) -> bool:
 	return get_interactions(node).has(interaction)
 
 
+static func can(node, action: String) -> bool:
+
+	if node == null:
+		return false
+
+	if get_interactions(node).has(action):
+		return true
+
+	var tags: Array = get_tags(node)
+
+	return tags.has(action) or tags.has(str(action, "able"))
+
+
+static func get_quacktion_intents(node) -> Array:
+
+	if node == null:
+		return []
+
+	var definition_id: String = get_definition_id(node)
+	var definition_intents: Array = ItemBook.get_quacktion_intents(definition_id)
+
+	if not definition_intents.is_empty():
+		return definition_intents
+
+	var intents: Array = []
+
+	for action in get_interactions(node):
+		if action != ItemBook.ACTION_INTERACT:
+			intents.append(action)
+
+	return intents
+
+
 static func format_identity(node, prefix := "[IDENTITY GADGET]") -> String:
 
 	if node == null:

@@ -34,7 +34,7 @@ func request_interaction(
 
 	var request := build_request(actor, target)
 	var definition_id: String = request["definition_id"]
-	var item_intents: Array = request["item_intents"]
+	var intents: Array = request["intents"]
 	var identity: Dictionary = request["identity"]
 
 	GoblinConsole.say(str(
@@ -58,7 +58,7 @@ func request_interaction(
 	GoblinConsole.say("[QUACKTION] No blockers")
 	GoblinConsole.say("[QUACKTION] Asking participants...")
 
-	if item_intents.is_empty():
+	if intents.is_empty():
 		GoblinConsole.say(str(
 			"[",
 			identity["label"].to_upper(),
@@ -69,8 +69,8 @@ func request_interaction(
 	GoblinConsole.say(str(
 		"[",
 		identity["label"].to_upper(),
-		"] I care. My definition says I can ",
-		item_intents
+		"] I care. For this interaction, I can ",
+		intents
 	))
 
 	if hotbar_gadget != null and hotbar_gadget.can_store_item(target):
@@ -103,10 +103,7 @@ func build_request(actor, target) -> Dictionary:
 		"identity": identity,
 		"action": ItemBook.ACTION_INTERACT,
 		"definition_id": definition_id,
-		"property_tags": identity["tags"],
-		"reaction_tags": identity["reaction_tags"],
-		"actions": identity["actions"],
-		"item_intents": ItemBook.get_quacktion_intents(definition_id),
+		"intents": IdentityGadget.get_quacktion_intents(target),
 	}
 
 
@@ -115,7 +112,10 @@ func gather_blockers(request: Dictionary, hotbar_gadget) -> Array:
 	var blockers := []
 	var target = request["target"]
 
-	if request["item_intents"].has(ItemBook.ACTION_EQUIP):
+	if (
+		request["intents"].has(ItemBook.ACTION_EQUIP)
+		or request["intents"].has(ItemBook.ACTION_PICKUP)
+	):
 		if hotbar_gadget == null:
 			blockers.append("No HotbarGadget available")
 		elif not hotbar_gadget.can_store_item(target):

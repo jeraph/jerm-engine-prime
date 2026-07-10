@@ -262,7 +262,10 @@ func can_hold(target) -> bool:
 		and is_instance_valid(target)
 		and not target.is_queued_for_deletion()
 		and target.is_inside_tree()
-		and IdentityGadget.has_interaction(target, "inspect")
+		and (
+			IdentityGadget.has_interaction(target, "inspect")
+			or IdentityGadget.can(target, ItemBook.ACTION_PICKUP)
+		)
 		and is_within_interact_distance(target)
 	)
 

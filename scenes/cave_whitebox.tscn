@@ -7,12 +7,17 @@
 [ext_resource type="PackedScene" uid="uid://dterd32lnekud" path="res://scenes/world.tscn" id="7_t67w6"]
 [ext_resource type="PackedScene" path="res://ui/hotbar_hud.tscn" id="8_hotbar_hud"]
 [ext_resource type="PackedScene" uid="uid://jmusucbyiyqr" path="res://actors/bombs/admin_bomb.tscn" id="10_bomb"]
+[ext_resource type="Resource" path="res://profiles/default_impact_profile.tres" id="12_1fh5r"]
+[ext_resource type="Resource" path="res://profiles/delivery/basic_hitscan_delivery.tres" id="14_0wel1"]
 [ext_resource type="Resource" path="res://profiles/bombs/basic_lob.tres" id="15_basic_lob"]
 [ext_resource type="Resource" path="res://profiles/bombs/basic_hitscan.tres" id="16_basic_hitscan"]
+[ext_resource type="Resource" path="res://profiles/delivery/basic_shotgun_delivery.tres" id="16_yuwe7"]
 [ext_resource type="Resource" path="res://profiles/bombs/basic_shotgun.tres" id="17_basic_shotgun"]
 [ext_resource type="Resource" path="res://profiles/bombs/basic_missile.tres" id="18_basic_missile"]
+[ext_resource type="Resource" path="res://profiles/delivery/basic_missile_delivery.tres" id="18_qbtks"]
 [ext_resource type="Resource" path="res://profiles/bombs/basic_bounce.tres" id="19_basic_bounce"]
 [ext_resource type="PackedScene" uid="uid://c4kjgelu0r4u7" path="res://actors/modular/protowall.tscn" id="19_wall"]
+[ext_resource type="Resource" path="res://profiles/impact/basic_bounce_impact.tres" id="20_ssymk"]
 [ext_resource type="PackedScene" path="res://actors/stackables/admin_stackable.tscn" id="20_stackable"]
 [ext_resource type="PackedScene" uid="uid://cdikwuil6m4g3" path="res://actors/modular/protoramp.tscn" id="21_protoramp"]
 [ext_resource type="PackedScene" uid="uid://n6gqfknyon6x" path="res://assets/Grass/grass_surface.tscn" id="21_rinjn"]
@@ -47,25 +52,25 @@ adjustment_enabled = true
 adjustment_contrast = 1.12
 adjustment_saturation = 1.02
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t67w6"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1kukk"]
 friction = 8.0
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d16tp"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pa1el"]
 friction = 8.0
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gl3tv"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_md6c1"]
 friction = 8.0
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7pron"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rnut8"]
 friction = 8.5
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1fh5r"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hphoc"]
 friction = 5.5
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0wel1"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_07ver"]
 friction = 5.5
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yuwe7"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a8lay"]
 friction = 4.5
 bounce = 0.05
 
@@ -147,70 +152,169 @@ spawn_height = 2.655
 [node name="BombSampleGallery" type="Node3D" parent="." unique_id=2088439131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.9537716)
 
-[node name="DefaultBomb" parent="BombSampleGallery" unique_id=1595999030 instance=ExtResource("10_bomb")]
+[node name="BasicLob" parent="BombSampleGallery" unique_id=1595999030 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.05, 0)
 profile = ExtResource("15_basic_lob")
 identity_profile = null
-visual_profile = null
-card_delivery_profile = null
-impact_profile = null
-card_explosion_profile = null
-card_force_profile = null
 bomb_key = "basic_lob"
+label = "Basic Lob"
+tags = Array[String](["bomb", "basic", "delivery_lob", "impact_explode"])
+color = Color(0.6447043, 0.42088416, 0.7422702, 1)
+casing = "basic"
+effects = Array[String](["explosion_visual", "radial_force"])
+explosion_radius = 4.0
+explosion_color = Color(1, 0.82, 0.28, 0.45)
 metadata/bomb_key = "basic_lob"
-metadata/color = Color(0.92, 0.72, 0.28, 1)
+metadata/label = "Basic Lob"
+metadata/tags = Array[String](["bomb", "basic", "delivery_lob", "impact_explode"])
+metadata/casing = "basic"
+metadata/effects = Array[String](["explosion_visual", "radial_force"])
+metadata/impact_kind = "explode"
+metadata/explode_on_impact = true
+metadata/impact_profile = ExtResource("12_1fh5r")
 
-[node name="DefaultBomb2" parent="BombSampleGallery" unique_id=1607439934 instance=ExtResource("10_bomb")]
+[node name="BasicHitscan" parent="BombSampleGallery" unique_id=1607439934 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.05, 0)
 profile = ExtResource("16_basic_hitscan")
 identity_profile = null
 visual_profile = null
-card_delivery_profile = null
-impact_profile = null
-card_explosion_profile = null
-card_force_profile = null
+card_delivery_profile = ExtResource("14_0wel1")
 bomb_key = "basic_hitscan"
+label = "Basic Hitscan"
+tags = Array[String](["bomb", "basic", "delivery_hitscan", "impact_explode"])
+shape = "box"
+color = Color(0.36, 0.74, 0.95, 1)
+bomb_scale = Vector3(0.48, 0.48, 0.48)
+casing = "basic"
+delivery = "hitscan"
+effects = Array[String](["instant_hit", "explosion_visual", "radial_force"])
+delivery_motion = "velocity"
+delivery_profile = ExtResource("14_0wel1")
+projectile_speed = 0.0
+projectile_lifetime = 0.1
+projectile_up_boost = 0.0
+explosion_radius = 4.0
+explosion_color = Color(1, 0.82, 0.28, 0.45)
 metadata/bomb_key = "basic_hitscan"
-metadata/color = Color(0.92, 0.72, 0.28, 1)
+metadata/label = "Basic Hitscan"
+metadata/tags = Array[String](["bomb", "basic", "delivery_hitscan", "impact_explode"])
+metadata/casing = "basic"
+metadata/delivery = "hitscan"
+metadata/effects = Array[String](["instant_hit", "explosion_visual", "radial_force"])
+metadata/color = Color(0.36, 0.74, 0.95, 1)
+metadata/impact_kind = "explode"
+metadata/explode_on_impact = true
+metadata/projectile_range = 80.0
+metadata/impact_profile = ExtResource("12_1fh5r")
+metadata/delivery_profile = ExtResource("14_0wel1")
 
-[node name="DefaultBomb3" parent="BombSampleGallery" unique_id=1048771594 instance=ExtResource("10_bomb")]
+[node name="BasicShotgun" parent="BombSampleGallery" unique_id=1048771594 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 profile = ExtResource("17_basic_shotgun")
 identity_profile = null
 visual_profile = null
-card_delivery_profile = null
-impact_profile = null
-card_explosion_profile = null
-card_force_profile = null
+card_delivery_profile = ExtResource("16_yuwe7")
 bomb_key = "basic_shotgun"
+label = "Basic Shotgun"
+tags = Array[String](["bomb", "basic", "delivery_shotgun", "impact_explode"])
+shape = "box"
+color = Color(0.78, 0.58, 0.95, 1)
+bomb_scale = Vector3(0.58, 0.34, 0.58)
+casing = "basic"
+delivery = "shotgun"
+effects = Array[String](["multi_projectile", "explosion_visual", "radial_force"])
+delivery_motion = "velocity"
+delivery_profile = ExtResource("16_yuwe7")
+projectile_range = 45.0
+projectile_speed = 34.0
+projectile_lifetime = 1.4
+projectile_up_boost = 0.0
+projectile_spread_count = 5
+projectile_spread_degrees = 18.0
+explosion_radius = 4.0
+explosion_color = Color(1, 0.82, 0.28, 0.45)
 metadata/bomb_key = "basic_shotgun"
-metadata/color = Color(0.92, 0.72, 0.28, 1)
+metadata/label = "Basic Shotgun"
+metadata/tags = Array[String](["bomb", "basic", "delivery_shotgun", "impact_explode"])
+metadata/casing = "basic"
+metadata/delivery = "shotgun"
+metadata/effects = Array[String](["multi_projectile", "explosion_visual", "radial_force"])
+metadata/color = Color(0.78, 0.58, 0.95, 1)
+metadata/impact_kind = "explode"
+metadata/explode_on_impact = true
+metadata/projectile_speed = 34.0
+metadata/projectile_lifetime = 1.4
+metadata/delivery_motion = "velocity"
+metadata/impact_profile = ExtResource("12_1fh5r")
+metadata/projectile_spread_count = 5
+metadata/projectile_spread_degrees = 18.0
+metadata/delivery_profile = ExtResource("16_yuwe7")
 
-[node name="DefaultBomb4" parent="BombSampleGallery" unique_id=1508760342 instance=ExtResource("10_bomb")]
+[node name="BasicMissile" parent="BombSampleGallery" unique_id=1508760342 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.05, 0)
 profile = ExtResource("18_basic_missile")
 identity_profile = null
 visual_profile = null
-card_delivery_profile = null
-impact_profile = null
-card_explosion_profile = null
-card_force_profile = null
+card_delivery_profile = ExtResource("18_qbtks")
 bomb_key = "basic_missile"
+label = "Basic Missile"
+tags = Array[String](["bomb", "basic", "delivery_missile", "impact_explode"])
+shape = "capsule"
+color = Color(0.82, 0.82, 0.54, 1)
+bomb_scale = Vector3(0.38, 0.72, 0.38)
+casing = "basic"
+delivery = "missile"
+effects = Array[String](["straight_projectile", "explosion_visual", "radial_force"])
+delivery_motion = "velocity"
+delivery_profile = ExtResource("18_qbtks")
+projectile_speed = 30.0
+projectile_lifetime = 3.0
+projectile_up_boost = 0.0
+explosion_radius = 4.0
+explosion_color = Color(1, 0.82, 0.28, 0.45)
 metadata/bomb_key = "basic_missile"
-metadata/color = Color(0.92, 0.72, 0.28, 1)
+metadata/label = "Basic Missile"
+metadata/tags = Array[String](["bomb", "basic", "delivery_missile", "impact_explode"])
+metadata/casing = "basic"
+metadata/delivery = "missile"
+metadata/effects = Array[String](["straight_projectile", "explosion_visual", "radial_force"])
+metadata/color = Color(0.82, 0.82, 0.54, 1)
+metadata/impact_kind = "explode"
+metadata/explode_on_impact = true
+metadata/projectile_speed = 30.0
+metadata/projectile_lifetime = 3.0
+metadata/delivery_motion = "velocity"
+metadata/impact_profile = ExtResource("12_1fh5r")
+metadata/delivery_profile = ExtResource("18_qbtks")
 
-[node name="DefaultBomb5" parent="BombSampleGallery" unique_id=793821622 instance=ExtResource("10_bomb")]
+[node name="BasicBounce" parent="BombSampleGallery" unique_id=793821622 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.05, 0)
 profile = ExtResource("19_basic_bounce")
 identity_profile = null
 visual_profile = null
-card_delivery_profile = null
-impact_profile = null
-card_explosion_profile = null
-card_force_profile = null
+impact_profile = ExtResource("20_ssymk")
 bomb_key = "basic_bounce"
+label = "Basic Bounce"
+tags = Array[String](["bomb", "basic", "delivery_lob", "impact_bounce"])
+color = Color(0.34, 0.86, 0.46, 1)
+bomb_scale = Vector3(0.5, 0.5, 0.5)
+casing = "basic"
+effects = Array[String](["bounce_on_hit", "explosion_visual", "radial_force"])
+projectile_bounce_count = 4
+projectile_bounce_energy = 0.82
+explosion_radius = 4.0
+explosion_color = Color(1, 0.82, 0.28, 0.45)
 metadata/bomb_key = "basic_bounce"
-metadata/color = Color(0.92, 0.72, 0.28, 1)
+metadata/label = "Basic Bounce"
+metadata/tags = Array[String](["bomb", "basic", "delivery_lob", "impact_bounce"])
+metadata/casing = "basic"
+metadata/effects = Array[String](["bounce_on_hit", "explosion_visual", "radial_force"])
+metadata/color = Color(0.34, 0.86, 0.46, 1)
+metadata/impact_kind = "bounce"
+metadata/explode_on_impact = true
+metadata/projectile_bounce_count = 4
+metadata/projectile_bounce_energy = 0.82
+metadata/impact_profile = ExtResource("20_ssymk")
 
 [node name="TestNpcGallery" type="Node3D" parent="." unique_id=2004475315]
 
@@ -240,7 +344,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4927826, 1.7024766, -10.85
 [node name="BasicStackableBox" parent="StackableSampleGallery" unique_id=1961198907 instance=ExtResource("20_stackable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.42, 0)
 mass = 4.0
-physics_material_override = SubResource("PhysicsMaterial_t67w6")
+physics_material_override = SubResource("PhysicsMaterial_1kukk")
 gravity_scale = 5.102041
 linear_damp = 4.0
 angular_damp = 10.0
@@ -253,7 +357,7 @@ prop_angular_damp = 10.0
 [node name="BasicStackableBox2" parent="StackableSampleGallery" unique_id=2070282244 instance=ExtResource("20_stackable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.42, 0)
 mass = 4.0
-physics_material_override = SubResource("PhysicsMaterial_d16tp")
+physics_material_override = SubResource("PhysicsMaterial_pa1el")
 gravity_scale = 5.102041
 linear_damp = 4.0
 angular_damp = 10.0
@@ -266,7 +370,7 @@ prop_angular_damp = 10.0
 [node name="BasicStackableBox3" parent="StackableSampleGallery" unique_id=1628210853 instance=ExtResource("20_stackable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.22, 0)
 mass = 4.0
-physics_material_override = SubResource("PhysicsMaterial_gl3tv")
+physics_material_override = SubResource("PhysicsMaterial_md6c1")
 gravity_scale = 5.102041
 linear_damp = 4.0
 angular_damp = 10.0
@@ -279,7 +383,7 @@ prop_angular_damp = 10.0
 [node name="BasicStackablePlank" parent="StackableSampleGallery" unique_id=506434883 instance=ExtResource("20_stackable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.16, 0)
 mass = 4.0
-physics_material_override = SubResource("PhysicsMaterial_7pron")
+physics_material_override = SubResource("PhysicsMaterial_rnut8")
 gravity_scale = 5.102041
 linear_damp = 4.0
 angular_damp = 10.0
@@ -299,7 +403,7 @@ metadata/label = "Basic Stackable Plank"
 [node name="BasicStackableCylinder" parent="StackableSampleGallery" unique_id=777776924 instance=ExtResource("20_stackable")]
 transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 1.25, 0.8, 0)
 mass = 2.6
-physics_material_override = SubResource("PhysicsMaterial_1fh5r")
+physics_material_override = SubResource("PhysicsMaterial_hphoc")
 gravity_scale = 5.102041
 angular_damp = 7.5
 profile = ExtResource("23_stackable_cylinder")
@@ -318,7 +422,7 @@ metadata/label = "Basic Stackable Cylinder"
 [node name="BasicStackableCylinder2" parent="StackableSampleGallery" unique_id=41667337 instance=ExtResource("20_stackable")]
 transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 2.05, 0.8, 0)
 mass = 2.6
-physics_material_override = SubResource("PhysicsMaterial_0wel1")
+physics_material_override = SubResource("PhysicsMaterial_07ver")
 gravity_scale = 5.102041
 angular_damp = 7.5
 profile = ExtResource("23_stackable_cylinder")
@@ -337,7 +441,7 @@ metadata/label = "Basic Stackable Cylinder"
 [node name="BasicStackableSphere" parent="StackableSampleGallery" unique_id=1516073744 instance=ExtResource("20_stackable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.65, 0)
 mass = 1.8
-physics_material_override = SubResource("PhysicsMaterial_yuwe7")
+physics_material_override = SubResource("PhysicsMaterial_a8lay")
 gravity_scale = 5.102041
 linear_damp = 2.5
 angular_damp = 5.5
@@ -397,3 +501,10 @@ transform = Transform3D(1, 0, 0, 0, 0.82408667, -0.56646377, 0, 0.56646377, 0.82
 
 [node name="DefaultBomb" parent="." unique_id=1743761864 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7387712, 0.275, -1.0440216)
+color = Color(0.6447043, 0.42088416, 0.7422702, 1)
+explosion_radius = 4.0
+explosion_color = Color(1, 0.82, 0.28, 0.45)
+force_profile = null
+metadata/impact_kind = "explode"
+metadata/explode_on_impact = true
+metadata/impact_profile = ExtResource("12_1fh5r")
