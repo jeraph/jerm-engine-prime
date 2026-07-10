@@ -91,7 +91,7 @@ Current working pieces include:
 - Basic bomb profiles.
 - Stackable world prop profiles.
 - Basic delivery cards: Lob, Shotgun, Missile, Hitscan, Beam.
-- Basic impact cards: Bounce, Sticky, Pool, Spawn Item, Burst.
+- Basic impact response cards: Bounce, Sticky, Pool, Spawn Item, Burst.
 - Projectile, explosion, and force basics.
 
 ## Build Workflow
@@ -123,7 +123,7 @@ JermEngine prioritizes:
 
 ## Next Likely Milestone
 
-Tune stackable world props, then make Pool, Spawn Item, and Burst impact cards real.
+Tune stackable world props, then make Pool, Spawn Item, and Burst impact response cards real.
 
 After that, the next maturity jump is a polished DefaultBomb golden path:
 

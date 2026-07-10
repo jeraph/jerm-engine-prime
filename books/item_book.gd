@@ -24,7 +24,7 @@ const DEFINITIONS = {
 		"reaction_tags": [
 			"explodes_on_impact",
 			"uses_delivery_profile",
-			"uses_impact_profile",
+			"uses_impact_response_profile",
 		],
 		"actions": [
 			ACTION_INTERACT,

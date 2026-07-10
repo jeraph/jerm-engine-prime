@@ -36,7 +36,7 @@ extends RigidBody3D
 @export var identity_profile: IdentityProfile
 @export var visual_profile: VisualProfile
 @export var card_delivery_profile: DeliveryProfile
-@export var impact_profile: ImpactProfile
+@export var impact_response_profile: ImpactResponseProfile
 @export var card_explosion_profile: ExplosionProfile
 @export var card_force_profile: ForceProfile
 
@@ -129,8 +129,8 @@ func sync_fields_from_profile(source_profile: BombProfile, overwrite_cards := fa
 		visual_profile = source_profile.visual_profile
 	if overwrite_cards or card_delivery_profile == null:
 		card_delivery_profile = source_profile.delivery_profile
-	if overwrite_cards or impact_profile == null:
-		impact_profile = source_profile.impact_profile
+	if overwrite_cards or impact_response_profile == null:
+		impact_response_profile = source_profile.impact_response_profile
 	if overwrite_cards or card_explosion_profile == null:
 		card_explosion_profile = source_profile.explosion_profile
 	if overwrite_cards or card_force_profile == null:
@@ -248,8 +248,8 @@ func build_entry_from_inspector() -> Dictionary:
 	if get_projectile_stick_on_hit():
 		entry["projectile_stick_on_hit"] = get_projectile_stick_on_hit()
 
-	if get_impact_profile() != null:
-		entry["impact_profile"] = get_impact_profile()
+	if get_impact_response_profile() != null:
+		entry["impact_response_profile"] = get_impact_response_profile()
 
 	if get_projectile_spread_count() > 1:
 		entry["projectile_spread_count"] = get_projectile_spread_count()
@@ -576,57 +576,57 @@ func get_projectile_spread_degrees() -> float:
 
 func get_projectile_bounce_count() -> int:
 
-	if impact_profile != null:
-		return impact_profile.bounce_count
+	if impact_response_profile != null:
+		return impact_response_profile.bounce_count
 
 	return projectile_bounce_count
 
 
 func get_projectile_bounce_energy() -> float:
 
-	if impact_profile != null:
-		return impact_profile.bounce_energy
+	if impact_response_profile != null:
+		return impact_response_profile.bounce_energy
 
 	return projectile_bounce_energy
 
 
 func get_projectile_pierce_count() -> int:
 
-	if impact_profile != null:
-		return impact_profile.pierce_count
+	if impact_response_profile != null:
+		return impact_response_profile.pierce_count
 
 	return projectile_pierce_count
 
 
 func get_projectile_stick_on_hit() -> bool:
 
-	if impact_profile != null:
-		return impact_profile.stick_on_hit
+	if impact_response_profile != null:
+		return impact_response_profile.stick_on_hit
 
 	return projectile_stick_on_hit
 
 
-func get_impact_profile():
+func get_impact_response_profile():
 
-	return impact_profile
+	return impact_response_profile
 
 
 func get_impact_kind() -> String:
 
-	var active_impact_profile = get_impact_profile()
+	var active_impact_response_profile = get_impact_response_profile()
 
-	if active_impact_profile is ImpactProfile:
-		return active_impact_profile.impact_kind
+	if active_impact_response_profile is ImpactResponseProfile:
+		return active_impact_response_profile.response_kind
 
 	return ImpactGadget.KIND_EXPLODE
 
 
 func get_explode_on_impact() -> bool:
 
-	var active_impact_profile = get_impact_profile()
+	var active_impact_response_profile = get_impact_response_profile()
 
-	if active_impact_profile is ImpactProfile:
-		return active_impact_profile.explode_on_impact
+	if active_impact_response_profile is ImpactResponseProfile:
+		return active_impact_response_profile.explode_on_impact
 
 	return true
 

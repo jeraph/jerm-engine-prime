@@ -4,7 +4,7 @@
 [ext_resource type="Resource" path="res://profiles/default_identity_profile.tres" id="2_identity"]
 [ext_resource type="Resource" uid="uid://bier7cdwersy6" path="res://profiles/default_visual_profile.tres" id="3_visual"]
 [ext_resource type="Resource" path="res://profiles/delivery/basic_lob_delivery.tres" id="4_delivery"]
-[ext_resource type="Resource" path="res://profiles/default_impact_profile.tres" id="5_impact"]
+[ext_resource type="Resource" path="res://profiles/default_impact_response_profile.tres" id="5_impact"]
 [ext_resource type="Resource" uid="uid://bgkvucjlscssx" path="res://profiles/default_explosion_profile.tres" id="6_explosion"]
 
 [resource]
@@ -15,7 +15,7 @@ tags = Array[String](["bomb", "default", "template"])
 identity_profile = ExtResource("2_identity")
 visual_profile = ExtResource("3_visual")
 delivery_profile = ExtResource("4_delivery")
-impact_profile = ExtResource("5_impact")
+impact_response_profile = ExtResource("5_impact")
 explosion_profile = ExtResource("6_explosion")
 casing = "default"
 delivery = "lob"

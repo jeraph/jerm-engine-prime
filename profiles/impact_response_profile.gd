@@ -1,8 +1,8 @@
 @tool
 extends Resource
-class_name ImpactProfile
+class_name ImpactResponseProfile
 
-@export_enum("explode", "bounce", "sticky", "pool", "spawn_item", "burst") var impact_kind := "explode"
+@export_enum("explode", "bounce", "sticky", "pool", "spawn_item", "burst") var response_kind := "explode"
 @export var explode_on_impact := true
 @export var bounce_count := 0
 @export var bounce_energy := 0.8

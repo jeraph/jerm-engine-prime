@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://profiles/default_identity_profile.tres" id="3_identity"]
 [ext_resource type="Resource" uid="uid://bier7cdwersy6" path="res://profiles/default_visual_profile.tres" id="4_visual"]
 [ext_resource type="Resource" path="res://profiles/delivery/basic_lob_delivery.tres" id="5_delivery"]
-[ext_resource type="Resource" path="res://profiles/default_impact_profile.tres" id="6_impact"]
+[ext_resource type="Resource" path="res://profiles/default_impact_response_profile.tres" id="6_impact"]
 [ext_resource type="Resource" uid="uid://bgkvucjlscssx" path="res://profiles/default_explosion_profile.tres" id="7_explosion"]
 [ext_resource type="Resource" path="res://profiles/default_force_profile.tres" id="8_force"]
 
@@ -33,7 +33,7 @@ profile = ExtResource("2_default_bomb")
 identity_profile = ExtResource("3_identity")
 visual_profile = ExtResource("4_visual")
 card_delivery_profile = ExtResource("5_delivery")
-impact_profile = ExtResource("6_impact")
+impact_response_profile = ExtResource("6_impact")
 card_explosion_profile = ExtResource("7_explosion")
 card_force_profile = ExtResource("8_force")
 delivery_profile = ExtResource("5_delivery")

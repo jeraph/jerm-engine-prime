@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cvo56h4cjnart" path="res://profiles/bomb_profile.gd" id="1_bomb"]
 [ext_resource type="Resource" uid="uid://bier7cdwersy6" path="res://profiles/default_visual_profile.tres" id="2_visual"]
 [ext_resource type="Resource" path="res://profiles/delivery/basic_lob_delivery.tres" id="3_delivery"]
-[ext_resource type="Resource" path="res://profiles/default_impact_profile.tres" id="4_impact"]
+[ext_resource type="Resource" path="res://profiles/default_impact_response_profile.tres" id="4_impact"]
 [ext_resource type="Resource" uid="uid://bgkvucjlscssx" path="res://profiles/default_explosion_profile.tres" id="5_explosion"]
 [ext_resource type="Resource" path="res://profiles/default_force_profile.tres" id="6_force"]
 
@@ -15,7 +15,7 @@ tags = Array[String](["bomb", "basic", "delivery_lob", "impact_explode"])
 interactions = Array[String](["inspect", "equip", "test_bomb"])
 visual_profile = ExtResource("2_visual")
 delivery_profile = ExtResource("3_delivery")
-impact_profile = ExtResource("4_impact")
+impact_response_profile = ExtResource("4_impact")
 explosion_profile = ExtResource("5_explosion")
 force_profile = ExtResource("6_force")
 casing = "basic"

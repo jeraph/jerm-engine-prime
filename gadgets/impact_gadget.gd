@@ -134,16 +134,36 @@ static func spawn_explosion_from_item(item, explosion_position: Vector3, tree: S
 
 static func get_impact_kind(item) -> String:
 
-	if item != null and item.has_meta("impact_profile"):
-		var profile = item.get_meta("impact_profile")
+	var profile = get_impact_response_profile(item)
 
-		if profile is ImpactProfile:
-			return profile.impact_kind
+	if profile is ImpactResponseProfile:
+		return profile.response_kind
 
 	if item != null and item.get("impact_kind") != null:
 		return item.get("impact_kind")
 
-	return get_meta_or(item, "impact_kind", KIND_EXPLODE)
+	if item != null and item.get("response_kind") != null:
+		return item.get("response_kind")
+
+	return get_meta_or(
+		item,
+		"impact_kind",
+		get_meta_or(item, "response_kind", KIND_EXPLODE)
+	)
+
+
+static func get_impact_response_profile(item):
+
+	if item == null:
+		return null
+
+	if item.has_meta("impact_response_profile"):
+		return item.get_meta("impact_response_profile")
+
+	if item.has_meta("impact_profile"):
+		return item.get_meta("impact_profile")
+
+	return null
 
 
 static func get_meta_or(item, key: String, fallback):

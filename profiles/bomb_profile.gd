@@ -13,7 +13,7 @@ class_name BombProfile
 @export var identity_profile: IdentityProfile
 @export var visual_profile: VisualProfile
 @export var delivery_profile: DeliveryProfile
-@export var impact_profile: ImpactProfile
+@export var impact_response_profile: ImpactResponseProfile
 @export var explosion_profile: ExplosionProfile
 @export var force_profile: ForceProfile
 
@@ -107,8 +107,8 @@ func to_entry_dictionary() -> Dictionary:
 	if get_projectile_stick_on_hit():
 		entry["projectile_stick_on_hit"] = get_projectile_stick_on_hit()
 
-	if impact_profile != null:
-		entry["impact_profile"] = impact_profile
+	if impact_response_profile != null:
+		entry["impact_response_profile"] = impact_response_profile
 
 	if get_projectile_spread_count() > 1:
 		entry["projectile_spread_count"] = get_projectile_spread_count()
@@ -275,48 +275,48 @@ func get_projectile_spread_degrees() -> float:
 
 func get_projectile_bounce_count() -> int:
 
-	if impact_profile != null:
-		return impact_profile.bounce_count
+	if impact_response_profile != null:
+		return impact_response_profile.bounce_count
 
 	return projectile_bounce_count
 
 
 func get_projectile_bounce_energy() -> float:
 
-	if impact_profile != null:
-		return impact_profile.bounce_energy
+	if impact_response_profile != null:
+		return impact_response_profile.bounce_energy
 
 	return projectile_bounce_energy
 
 
 func get_projectile_pierce_count() -> int:
 
-	if impact_profile != null:
-		return impact_profile.pierce_count
+	if impact_response_profile != null:
+		return impact_response_profile.pierce_count
 
 	return projectile_pierce_count
 
 
 func get_projectile_stick_on_hit() -> bool:
 
-	if impact_profile != null:
-		return impact_profile.stick_on_hit
+	if impact_response_profile != null:
+		return impact_response_profile.stick_on_hit
 
 	return projectile_stick_on_hit
 
 
 func get_impact_kind() -> String:
 
-	if impact_profile != null:
-		return impact_profile.impact_kind
+	if impact_response_profile != null:
+		return impact_response_profile.response_kind
 
 	return ImpactGadget.KIND_EXPLODE
 
 
 func get_explode_on_impact() -> bool:
 
-	if impact_profile != null:
-		return impact_profile.explode_on_impact
+	if impact_response_profile != null:
+		return impact_response_profile.explode_on_impact
 
 	return true
 

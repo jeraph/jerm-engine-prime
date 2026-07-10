@@ -133,7 +133,11 @@ func read_projectile_recipe(item):
 	pierce_count = get_meta_or(item, "projectile_pierce_count", 0)
 	stick_on_hit = get_meta_or(item, "projectile_stick_on_hit", false)
 	explode_on_impact = get_meta_or(item, "explode_on_impact", true)
-	impact_kind = get_meta_or(item, "impact_kind", ImpactGadget.KIND_EXPLODE)
+	impact_kind = get_meta_or(
+		item,
+		"impact_kind",
+		get_meta_or(item, "response_kind", ImpactGadget.KIND_EXPLODE)
+	)
 	explosion_radius = get_meta_or(item, "explosion_radius", explosion_radius)
 	explosion_color = get_meta_or(
 		item,

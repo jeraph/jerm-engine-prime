@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dterd32lnekud" path="res://scenes/world.tscn" id="7_t67w6"]
 [ext_resource type="PackedScene" path="res://ui/hotbar_hud.tscn" id="8_hotbar_hud"]
 [ext_resource type="PackedScene" uid="uid://jmusucbyiyqr" path="res://actors/bombs/admin_bomb.tscn" id="10_bomb"]
-[ext_resource type="Resource" path="res://profiles/default_impact_profile.tres" id="12_1fh5r"]
+[ext_resource type="Resource" path="res://profiles/default_impact_response_profile.tres" id="12_1fh5r"]
 [ext_resource type="Resource" path="res://profiles/delivery/basic_hitscan_delivery.tres" id="14_0wel1"]
 [ext_resource type="Resource" path="res://profiles/bombs/basic_lob.tres" id="15_basic_lob"]
 [ext_resource type="Resource" path="res://profiles/bombs/basic_hitscan.tres" id="16_basic_hitscan"]
@@ -17,7 +17,7 @@
 [ext_resource type="Resource" path="res://profiles/delivery/basic_missile_delivery.tres" id="18_qbtks"]
 [ext_resource type="Resource" path="res://profiles/bombs/basic_bounce.tres" id="19_basic_bounce"]
 [ext_resource type="PackedScene" uid="uid://c4kjgelu0r4u7" path="res://actors/modular/protowall.tscn" id="19_wall"]
-[ext_resource type="Resource" path="res://profiles/impact/basic_bounce_impact.tres" id="20_ssymk"]
+[ext_resource type="Resource" path="res://profiles/impact_responses/basic_bounce_response.tres" id="20_ssymk"]
 [ext_resource type="PackedScene" path="res://actors/stackables/admin_stackable.tscn" id="20_stackable"]
 [ext_resource type="PackedScene" uid="uid://cdikwuil6m4g3" path="res://actors/modular/protoramp.tscn" id="21_protoramp"]
 [ext_resource type="PackedScene" uid="uid://n6gqfknyon6x" path="res://assets/Grass/grass_surface.tscn" id="21_rinjn"]
@@ -169,9 +169,9 @@ metadata/label = "Basic Lob"
 metadata/tags = Array[String](["bomb", "basic", "delivery_lob", "impact_explode"])
 metadata/casing = "basic"
 metadata/effects = Array[String](["explosion_visual", "radial_force"])
-metadata/impact_kind = "explode"
+metadata/response_kind = "explode"
 metadata/explode_on_impact = true
-metadata/impact_profile = ExtResource("12_1fh5r")
+metadata/impact_response_profile = ExtResource("12_1fh5r")
 
 [node name="BasicHitscan" parent="BombSampleGallery" unique_id=1607439934 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.05, 0)
@@ -202,10 +202,10 @@ metadata/casing = "basic"
 metadata/delivery = "hitscan"
 metadata/effects = Array[String](["instant_hit", "explosion_visual", "radial_force"])
 metadata/color = Color(0.36, 0.74, 0.95, 1)
-metadata/impact_kind = "explode"
+metadata/response_kind = "explode"
 metadata/explode_on_impact = true
 metadata/projectile_range = 80.0
-metadata/impact_profile = ExtResource("12_1fh5r")
+metadata/impact_response_profile = ExtResource("12_1fh5r")
 metadata/delivery_profile = ExtResource("14_0wel1")
 
 [node name="BasicShotgun" parent="BombSampleGallery" unique_id=1048771594 instance=ExtResource("10_bomb")]
@@ -240,12 +240,12 @@ metadata/casing = "basic"
 metadata/delivery = "shotgun"
 metadata/effects = Array[String](["multi_projectile", "explosion_visual", "radial_force"])
 metadata/color = Color(0.78, 0.58, 0.95, 1)
-metadata/impact_kind = "explode"
+metadata/response_kind = "explode"
 metadata/explode_on_impact = true
 metadata/projectile_speed = 34.0
 metadata/projectile_lifetime = 1.4
 metadata/delivery_motion = "velocity"
-metadata/impact_profile = ExtResource("12_1fh5r")
+metadata/impact_response_profile = ExtResource("12_1fh5r")
 metadata/projectile_spread_count = 5
 metadata/projectile_spread_degrees = 18.0
 metadata/delivery_profile = ExtResource("16_yuwe7")
@@ -279,12 +279,12 @@ metadata/casing = "basic"
 metadata/delivery = "missile"
 metadata/effects = Array[String](["straight_projectile", "explosion_visual", "radial_force"])
 metadata/color = Color(0.82, 0.82, 0.54, 1)
-metadata/impact_kind = "explode"
+metadata/response_kind = "explode"
 metadata/explode_on_impact = true
 metadata/projectile_speed = 30.0
 metadata/projectile_lifetime = 3.0
 metadata/delivery_motion = "velocity"
-metadata/impact_profile = ExtResource("12_1fh5r")
+metadata/impact_response_profile = ExtResource("12_1fh5r")
 metadata/delivery_profile = ExtResource("18_qbtks")
 
 [node name="BasicBounce" parent="BombSampleGallery" unique_id=793821622 instance=ExtResource("10_bomb")]
@@ -292,7 +292,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.05, 0)
 profile = ExtResource("19_basic_bounce")
 identity_profile = null
 visual_profile = null
-impact_profile = ExtResource("20_ssymk")
+impact_response_profile = ExtResource("20_ssymk")
 bomb_key = "basic_bounce"
 label = "Basic Bounce"
 tags = Array[String](["bomb", "basic", "delivery_lob", "impact_bounce"])
@@ -310,11 +310,11 @@ metadata/tags = Array[String](["bomb", "basic", "delivery_lob", "impact_bounce"]
 metadata/casing = "basic"
 metadata/effects = Array[String](["bounce_on_hit", "explosion_visual", "radial_force"])
 metadata/color = Color(0.34, 0.86, 0.46, 1)
-metadata/impact_kind = "bounce"
+metadata/response_kind = "bounce"
 metadata/explode_on_impact = true
 metadata/projectile_bounce_count = 4
 metadata/projectile_bounce_energy = 0.82
-metadata/impact_profile = ExtResource("20_ssymk")
+metadata/impact_response_profile = ExtResource("20_ssymk")
 
 [node name="TestNpcGallery" type="Node3D" parent="." unique_id=2004475315]
 
@@ -505,6 +505,6 @@ color = Color(0.6447043, 0.42088416, 0.7422702, 1)
 explosion_radius = 4.0
 explosion_color = Color(1, 0.82, 0.28, 0.45)
 force_profile = null
-metadata/impact_kind = "explode"
+metadata/response_kind = "explode"
 metadata/explode_on_impact = true
-metadata/impact_profile = ExtResource("12_1fh5r")
+metadata/impact_response_profile = ExtResource("12_1fh5r")
