@@ -109,6 +109,9 @@ func to_entry_dictionary() -> Dictionary:
 
 	if impact_response_profile != null:
 		entry["impact_response_profile"] = impact_response_profile
+		entry["zone_radius"] = impact_response_profile.zone_radius
+		entry["zone_lifetime"] = impact_response_profile.zone_lifetime
+		entry["zone_color"] = impact_response_profile.zone_color
 
 	if get_projectile_spread_count() > 1:
 		entry["projectile_spread_count"] = get_projectile_spread_count()

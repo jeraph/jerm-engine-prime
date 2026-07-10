@@ -381,7 +381,8 @@ func use_equipped_item():
 			$Camera3D,
 			[self],
 			$AimGadget,
-			get_equipped_launch_origin_from_gadget()
+			get_equipped_launch_origin_from_gadget(),
+			$FireGadget
 		)
 		return
 

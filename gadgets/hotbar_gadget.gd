@@ -4,7 +4,6 @@ signal changed
 
 const SLOT_COUNT = 5
 const DROP_DISTANCE = 2.5
-const ADMIN_PROJECTILE_SCENE = preload("res://actors/projectiles/admin_projectile.tscn")
 const MUSHROOM_TORCH_SCENE = preload("res://actors/toys/mushroom_torch.tscn")
 
 @export var max_interact_distance := 3.1
@@ -480,149 +479,33 @@ func shoot_equipped_item(
 	delivery_blend := 0.0
 ):
 
-	# The equipped item is data. The launcher reads its delivery recipe and then
-	# creates one or more stunt doubles to do the messy world-touching part.
-	if get_meta_or(equipped, "delivery", "") == BombTemplateBook.DELIVERY_HITSCAN:
-		perform_hitscan(equipped, camera, exclude, aim_gadget, launch_origin)
-		return
+	var fire_gadget = get_node_or_null("../FireGadget")
 
-	var spread_count = get_meta_or(equipped, "projectile_spread_count", 1)
-	var spread_degrees = get_meta_or(equipped, "projectile_spread_degrees", 0.0)
-	var origin = get_launch_origin(camera, aim_gadget, launch_origin)
-	var base_direction = get_launch_direction_to_crosshair(
-		equipped,
-		camera,
-		aim_gadget,
-		origin
-	)
-
-	for index in spread_count:
-		var direction = get_spread_direction(
-			base_direction,
-			index,
-			spread_count,
-			spread_degrees
-		)
-		spawn_projectile(
+	if fire_gadget != null:
+		fire_gadget.fire_item(
 			equipped,
 			camera,
 			exclude,
-			direction,
-			origin,
+			aim_gadget,
+			launch_origin,
 			charge_multiplier,
 			delivery_blend
 		)
-
-
-func spawn_projectile(
-	equipped,
-	camera: Camera3D,
-	exclude := [],
-	direction := Vector3.ZERO,
-	origin = null,
-	charge_multiplier := 1.0,
-	delivery_blend := 0.0
-):
-
-	var projectile = ADMIN_PROJECTILE_SCENE.instantiate()
-	var projectile_parent = camera.get_tree().current_scene
-
-	if projectile_parent == null:
-		projectile_parent = camera.get_tree().root
-
-	projectile_parent.add_child(projectile)
-	DeliveryGadget.launch(
-		projectile,
-		equipped,
-		camera,
-		exclude,
-		direction,
-		origin,
-		charge_multiplier,
-		delivery_blend
-	)
-
-
-func perform_hitscan(
-	equipped,
-	camera: Camera3D,
-	exclude := [],
-	aim_gadget = null,
-	launch_origin = null
-):
-
-	var range = get_meta_or(equipped, "projectile_range", 80.0)
-	var start_position = get_launch_origin(camera, aim_gadget, launch_origin)
-	var end_position = get_aim_origin(camera, aim_gadget) + get_aim_direction(camera, aim_gadget) * range
-	var query := PhysicsRayQueryParameters3D.create(
-		start_position,
-		end_position
-	)
-	query.exclude = build_ignore_rids(exclude)
-	query.collide_with_bodies = true
-	query.collide_with_areas = true
-
-	var hit = camera.get_world_3d().direct_space_state.intersect_ray(query)
-
-	if hit.is_empty():
-		GoblinConsole.say(str(
-			"[HOTBAR GADGET] ",
-			IdentityGadget.get_label(equipped),
-			" snapped through empty air"
-		))
 		return
 
-	ImpactGadget.resolve_hitscan_hit(equipped, hit, get_tree())
-
-
-func get_spread_direction(
-	base_direction: Vector3,
-	index: int,
-	count: int,
-	degrees: float
-) -> Vector3:
-
-	if count <= 1 or degrees == 0.0:
-		return base_direction
-
-	var middle = (count - 1) / 2.0
-	var step = deg_to_rad(degrees) / maxf(count - 1, 1.0)
-	var yaw = (index - middle) * step
-
-	return Basis(Vector3.UP, yaw) * base_direction
-
-
-func get_launch_origin(camera: Camera3D, aim_gadget = null, launch_origin = null) -> Vector3:
-
-	if launch_origin is Vector3:
-		return launch_origin
-
-	return get_aim_origin(camera, aim_gadget)
-
-
-func get_launch_direction_to_crosshair(
-	equipped,
-	camera: Camera3D,
-	aim_gadget,
-	launch_origin: Vector3
-) -> Vector3:
-
-	var range = get_meta_or(equipped, "projectile_range", 80.0)
-	var aim_target = (
-		get_aim_origin(camera, aim_gadget)
-		+ get_aim_direction(camera, aim_gadget) * range
-	)
-	var direction = aim_target - launch_origin
-
-	if direction.length() <= 0.01:
-		return get_aim_direction(camera, aim_gadget)
-
-	return direction.normalized()
+	GoblinConsole.say(str(
+		"[HOTBAR] No FireGadget available for ",
+		IdentityGadget.format_brief(equipped)
+	))
 
 
 func spawn_hitscan_explosion(equipped, explosion_position: Vector3):
 
-	ImpactGadget.spawn_explosion_from_item(equipped, explosion_position, get_tree())
+	ImpactGadget.spawn_explosion_from_item(
+		equipped,
+		explosion_position,
+		get_tree()
+	)
 
 
 func build_ignore_rids(exclude := []) -> Array:

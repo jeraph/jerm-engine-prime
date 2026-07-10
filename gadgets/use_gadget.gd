@@ -14,7 +14,8 @@ func use_active_item(
 	camera: Camera3D,
 	exclude := [],
 	aim_gadget = null,
-	launch_origin = null
+	launch_origin = null,
+	fire_gadget = null
 ):
 
 	if hotbar_gadget == null:
@@ -45,6 +46,16 @@ func use_active_item(
 		" ",
 		IdentityGadget.format_brief(equipped)
 	))
+
+	if use_action == USE_ACTION_THROW and fire_gadget != null:
+		fire_gadget.fire_item(
+			equipped,
+			camera,
+			exclude,
+			aim_gadget,
+			launch_origin
+		)
+		return
 
 	hotbar_gadget.use_selected(
 		inspector_gadget,

@@ -250,6 +250,9 @@ func build_entry_from_inspector() -> Dictionary:
 
 	if get_impact_response_profile() != null:
 		entry["impact_response_profile"] = get_impact_response_profile()
+		entry["zone_radius"] = get_impact_response_profile().zone_radius
+		entry["zone_lifetime"] = get_impact_response_profile().zone_lifetime
+		entry["zone_color"] = get_impact_response_profile().zone_color
 
 	if get_projectile_spread_count() > 1:
 		entry["projectile_spread_count"] = get_projectile_spread_count()
@@ -382,6 +385,7 @@ func set_projectile_meta(entry):
 			or str(key).begins_with("explosion_")
 			or str(key).begins_with("delivery_")
 			or str(key).begins_with("impact_")
+			or str(key).begins_with("zone_")
 			or key == "explode_on_impact"
 		):
 			set_meta(key, entry[key])
@@ -398,6 +402,7 @@ func clear_projectile_meta():
 			or str(key).begins_with("explosion_")
 			or str(key).begins_with("delivery_")
 			or str(key).begins_with("impact_")
+			or str(key).begins_with("zone_")
 			or key == "explode_on_impact"
 		):
 			remove_meta(key)

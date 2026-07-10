@@ -8,3 +8,6 @@ class_name ImpactResponseProfile
 @export var bounce_energy := 0.8
 @export var pierce_count := 0
 @export var stick_on_hit := false
+@export var zone_radius := 2.25
+@export var zone_lifetime := 5.0
+@export var zone_color := Color(0.0, 0.0, 0.0, 0.5)

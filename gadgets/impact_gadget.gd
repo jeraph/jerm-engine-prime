@@ -10,6 +10,7 @@ const KIND_SPAWN_ITEM = "spawn_item"
 const KIND_BURST = "burst"
 
 const ADMIN_EXPLOSION_SCENE = preload("res://actors/projectiles/admin_explosion.tscn")
+const ADMIN_LINGERING_ZONE_SCENE = preload("res://actors/projectiles/admin_lingering_zone.tscn")
 
 static func resolve_projectile_hit(projectile, hit: Dictionary) -> void:
 
@@ -33,6 +34,11 @@ static func resolve_projectile_hit(projectile, hit: Dictionary) -> void:
 
 	if should_pierce(projectile):
 		pierce_projectile(projectile)
+		return
+
+	if should_pool(projectile):
+		spawn_pool_from_item(projectile, projectile.global_position, projectile.get_tree())
+		projectile.queue_free()
 		return
 
 	if should_explode(projectile):
@@ -62,6 +68,10 @@ static func resolve_hitscan_hit(item, hit: Dictionary, tree: SceneTree) -> void:
 		" | impact=",
 		get_impact_kind(item)
 	))
+	if get_impact_kind(item) == KIND_POOL:
+		spawn_pool_from_item(item, hit["position"], tree)
+		return
+
 	spawn_explosion_from_item(item, hit["position"], tree)
 
 
@@ -78,6 +88,11 @@ static func should_bounce(projectile) -> bool:
 static func should_pierce(projectile) -> bool:
 
 	return projectile.pierce_count > 0
+
+
+static func should_pool(projectile) -> bool:
+
+	return get_impact_kind(projectile) == KIND_POOL
 
 
 static func should_explode(projectile) -> bool:
@@ -130,6 +145,25 @@ static func spawn_explosion_from_item(item, explosion_position: Vector3, tree: S
 		get_meta_or(item, "force", ForceGadget.MODE_PUSH),
 		get_meta_or(item, "force_strength", 8.0)
 	)
+
+
+static func spawn_pool_from_item(item, impact_position: Vector3, tree: SceneTree) -> void:
+
+	var zone = ADMIN_LINGERING_ZONE_SCENE.instantiate()
+	var zone_parent = tree.current_scene
+
+	if zone_parent == null:
+		zone_parent = tree.root
+
+	zone_parent.add_child(zone)
+	zone.global_position = impact_position
+
+	if zone.has_method("configure"):
+		zone.configure(
+			get_meta_or(item, "zone_radius", get_meta_or(item, "explosion_radius", 2.25)),
+			get_meta_or(item, "zone_lifetime", 5.0),
+			get_meta_or(item, "zone_color", Color(0.0, 0.0, 0.0, 0.5))
+		)
 
 
 static func get_impact_kind(item) -> String:
