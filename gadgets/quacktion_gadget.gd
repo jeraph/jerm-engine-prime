@@ -90,15 +90,11 @@ func build_request(actor, target) -> Dictionary:
 
 func announce_request(request: Dictionary):
 
-	var identity: Dictionary = request["identity"]
-
 	GoblinConsole.say(str(
-		"[QUACKTION] Target found: ",
-		identity["label"],
-		" | definition=",
-		request["definition_id"],
-		" | content=",
-		identity["content_key"]
+		"[QUACKTION] Target: ",
+		IdentityGadget.format_brief(request["target"]),
+		" | intents=",
+		IdentityGadget.format_action_list(request["intents"])
 	))
 
 
@@ -137,8 +133,8 @@ func gather_participants(request: Dictionary, hotbar_gadget) -> Array:
 	GoblinConsole.say(str(
 		"[",
 		identity["label"].to_upper(),
-		"] I care. For this interaction, I can ",
-		intents
+		"] I care: ",
+		IdentityGadget.format_action_list(intents)
 	))
 	participants.append({
 		"name": identity["label"],
@@ -148,8 +144,8 @@ func gather_participants(request: Dictionary, hotbar_gadget) -> Array:
 
 	if hotbar_gadget != null and hotbar_gadget.can_store_item(target):
 		GoblinConsole.say(str(
-			"[HOTBAR GADGET] I care. I can store ",
-			identity["label"]
+			"[HOTBAR] I care: store ",
+			IdentityGadget.format_brief(target)
 		))
 		participants.append({
 			"name": "HotbarGadget",

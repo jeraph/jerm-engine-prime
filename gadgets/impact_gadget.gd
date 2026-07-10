@@ -15,9 +15,9 @@ static func resolve_projectile_hit(projectile, hit: Dictionary) -> void:
 
 	projectile.global_position = hit["position"]
 	GoblinConsole.say(str(
-		"[IMPACT GADGET] ",
-		get_meta_or(projectile, "label", projectile.name),
-		" bonked ",
+		"[IMPACT] ",
+		IdentityGadget.format_brief(projectile),
+		" -> ",
 		hit["collider"].name,
 		" | impact=",
 		get_impact_kind(projectile)
@@ -55,9 +55,9 @@ static func resolve_timeout(projectile) -> void:
 static func resolve_hitscan_hit(item, hit: Dictionary, tree: SceneTree) -> void:
 
 	GoblinConsole.say(str(
-		"[IMPACT GADGET] ",
-		IdentityGadget.get_label(item),
-		" hitscan bonked ",
+		"[IMPACT] ",
+		IdentityGadget.format_brief(item),
+		" -> ",
 		hit["collider"].name,
 		" | impact=",
 		get_impact_kind(item)

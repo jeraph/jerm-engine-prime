@@ -40,12 +40,10 @@ func use_active_item(
 		return
 
 	GoblinConsole.say(str(
-		"[USE GADGET] ",
+		"[USE] ",
 		use_action,
-		" | ",
-		IdentityGadget.get_label(equipped),
-		" | key=",
-		IdentityGadget.get_key(equipped)
+		" ",
+		IdentityGadget.format_brief(equipped)
 	))
 
 	hotbar_gadget.use_selected(

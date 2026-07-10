@@ -19,7 +19,9 @@ static func apply_sphere(origin: Vector3, radius: float, packet := {}, world: Wo
 	var affected_nodes = find_bodies_in_sphere(origin, radius, world)
 
 	for node in affected_nodes:
-		apply_packet_to_node(node, origin, radius, packet)
+		apply_packet_to_node(node, origin, radius, packet, false)
+
+	print_force_summary(affected_nodes, packet)
 
 	return affected_nodes
 
@@ -57,17 +59,18 @@ static func find_bodies_in_sphere(origin: Vector3, radius: float, world: World3D
 	return unique_nodes
 
 
-static func apply_packet_to_node(node, origin: Vector3, radius: float, packet := {}):
+static func apply_packet_to_node(node, origin: Vector3, radius: float, packet := {}, should_log := true):
 
 	var mode = packet.get("mode", MODE_PUSH)
 	var strength = packet.get("strength", 8.0)
 
-	GoblinConsole.say(str(
-		"[FORCE GADGET] ",
-		mode,
-		" touching ",
-		IdentityGadget.format_identity(node, "")
-	))
+	if should_log:
+		GoblinConsole.say(str(
+			"[FORCE] ",
+			mode,
+			" -> ",
+			IdentityGadget.format_brief(node)
+		))
 
 	if mode == MODE_NONE:
 		return
@@ -89,6 +92,77 @@ static func apply_packet_to_node(node, origin: Vector3, radius: float, packet :=
 	)
 
 	body.apply_central_impulse(direction * strength * falloff)
+
+
+static func print_force_summary(affected_nodes: Array, packet := {}):
+
+	if affected_nodes.is_empty():
+		return
+
+	var mode = packet.get("mode", MODE_PUSH)
+	var grouped := {}
+	var singles := []
+
+	for node in affected_nodes:
+		var stack_key := get_force_stack_key(node)
+
+		if stack_key == "":
+			singles.append(IdentityGadget.format_brief(node))
+			continue
+
+		if not grouped.has(stack_key):
+			grouped[stack_key] = {
+				"label": get_force_stack_label(node),
+				"count": 0,
+			}
+
+		var group_entry: Dictionary = grouped[stack_key]
+		group_entry["count"] = int(group_entry["count"]) + 1
+		grouped[stack_key] = group_entry
+
+	var parts: Array[String] = []
+
+	for stack_key in grouped.keys():
+		var entry: Dictionary = grouped[stack_key]
+		parts.append(str(entry["label"], " x", entry["count"]))
+
+	for single in singles:
+		parts.append(single)
+
+	GoblinConsole.say(str(
+		"[FORCE] ",
+		mode,
+		" -> ",
+		"; ".join(parts)
+	))
+
+
+static func get_force_stack_key(node) -> String:
+
+	var tags: Array = IdentityGadget.get_tags(node)
+	var category := IdentityGadget.get_category(node)
+	var kind := IdentityGadget.get_kind(node)
+
+	if tags.has("coin") or tags.has("currency") or category == "resources" or kind == "currency":
+		return "currency"
+
+	if tags.has("junk") or category == "junk" or kind == "junk":
+		return "junk"
+
+	return ""
+
+
+static func get_force_stack_label(node) -> String:
+
+	var stack_key := get_force_stack_key(node)
+
+	match stack_key:
+		"currency":
+			return "Coins"
+		"junk":
+			return "Junk"
+		_:
+			return IdentityGadget.get_label(node)
 
 
 static func find_force_body(node):

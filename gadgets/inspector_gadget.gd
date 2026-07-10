@@ -14,9 +14,11 @@ func inspect(camera: Camera3D, exclude := [], aim_gadget = null):
 		GoblinConsole.say("[INSPECTOR GADGET] MISS")
 		return null
 
-	GoblinConsole.say(IdentityGadget.format_identity(
-		identity_node,
-		"[INSPECTOR GADGET]"
+	GoblinConsole.say(str(
+		"[INSPECTOR] ",
+		IdentityGadget.format_brief(identity_node),
+		" | can=",
+		IdentityGadget.format_action_list(IdentityGadget.get_interactions(identity_node))
 	))
 
 	return identity_node

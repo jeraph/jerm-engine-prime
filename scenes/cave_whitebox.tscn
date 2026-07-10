@@ -52,25 +52,25 @@ adjustment_enabled = true
 adjustment_contrast = 1.12
 adjustment_saturation = 1.02
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1kukk"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1fh5r"]
 friction = 8.0
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pa1el"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0wel1"]
 friction = 8.0
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_md6c1"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yuwe7"]
 friction = 8.0
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rnut8"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qbtks"]
 friction = 8.5
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hphoc"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ssymk"]
 friction = 5.5
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_07ver"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1kukk"]
 friction = 5.5
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a8lay"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pa1el"]
 friction = 4.5
 bounce = 0.05
 
@@ -202,11 +202,11 @@ metadata/casing = "basic"
 metadata/delivery = "hitscan"
 metadata/effects = Array[String](["instant_hit", "explosion_visual", "radial_force"])
 metadata/color = Color(0.36, 0.74, 0.95, 1)
+metadata/delivery_profile = ExtResource("14_0wel1")
 metadata/response_kind = "explode"
 metadata/explode_on_impact = true
 metadata/projectile_range = 80.0
 metadata/impact_response_profile = ExtResource("12_1fh5r")
-metadata/delivery_profile = ExtResource("14_0wel1")
 
 [node name="BasicShotgun" parent="BombSampleGallery" unique_id=1048771594 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
@@ -240,15 +240,15 @@ metadata/casing = "basic"
 metadata/delivery = "shotgun"
 metadata/effects = Array[String](["multi_projectile", "explosion_visual", "radial_force"])
 metadata/color = Color(0.78, 0.58, 0.95, 1)
-metadata/response_kind = "explode"
-metadata/explode_on_impact = true
 metadata/projectile_speed = 34.0
 metadata/projectile_lifetime = 1.4
 metadata/delivery_motion = "velocity"
+metadata/delivery_profile = ExtResource("16_yuwe7")
+metadata/response_kind = "explode"
+metadata/explode_on_impact = true
 metadata/impact_response_profile = ExtResource("12_1fh5r")
 metadata/projectile_spread_count = 5
 metadata/projectile_spread_degrees = 18.0
-metadata/delivery_profile = ExtResource("16_yuwe7")
 
 [node name="BasicMissile" parent="BombSampleGallery" unique_id=1508760342 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.05, 0)
@@ -279,13 +279,13 @@ metadata/casing = "basic"
 metadata/delivery = "missile"
 metadata/effects = Array[String](["straight_projectile", "explosion_visual", "radial_force"])
 metadata/color = Color(0.82, 0.82, 0.54, 1)
-metadata/response_kind = "explode"
-metadata/explode_on_impact = true
 metadata/projectile_speed = 30.0
 metadata/projectile_lifetime = 3.0
 metadata/delivery_motion = "velocity"
-metadata/impact_response_profile = ExtResource("12_1fh5r")
 metadata/delivery_profile = ExtResource("18_qbtks")
+metadata/response_kind = "explode"
+metadata/explode_on_impact = true
+metadata/impact_response_profile = ExtResource("12_1fh5r")
 
 [node name="BasicBounce" parent="BombSampleGallery" unique_id=793821622 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.05, 0)
@@ -344,7 +344,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4927826, 1.7024766, -10.85
 [node name="BasicStackableBox" parent="StackableSampleGallery" unique_id=1961198907 instance=ExtResource("20_stackable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.42, 0)
 mass = 4.0
-physics_material_override = SubResource("PhysicsMaterial_1kukk")
+physics_material_override = SubResource("PhysicsMaterial_1fh5r")
 gravity_scale = 5.102041
 linear_damp = 4.0
 angular_damp = 10.0
@@ -357,7 +357,7 @@ prop_angular_damp = 10.0
 [node name="BasicStackableBox2" parent="StackableSampleGallery" unique_id=2070282244 instance=ExtResource("20_stackable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.42, 0)
 mass = 4.0
-physics_material_override = SubResource("PhysicsMaterial_pa1el")
+physics_material_override = SubResource("PhysicsMaterial_0wel1")
 gravity_scale = 5.102041
 linear_damp = 4.0
 angular_damp = 10.0
@@ -370,7 +370,7 @@ prop_angular_damp = 10.0
 [node name="BasicStackableBox3" parent="StackableSampleGallery" unique_id=1628210853 instance=ExtResource("20_stackable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.22, 0)
 mass = 4.0
-physics_material_override = SubResource("PhysicsMaterial_md6c1")
+physics_material_override = SubResource("PhysicsMaterial_yuwe7")
 gravity_scale = 5.102041
 linear_damp = 4.0
 angular_damp = 10.0
@@ -383,7 +383,7 @@ prop_angular_damp = 10.0
 [node name="BasicStackablePlank" parent="StackableSampleGallery" unique_id=506434883 instance=ExtResource("20_stackable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.16, 0)
 mass = 4.0
-physics_material_override = SubResource("PhysicsMaterial_rnut8")
+physics_material_override = SubResource("PhysicsMaterial_qbtks")
 gravity_scale = 5.102041
 linear_damp = 4.0
 angular_damp = 10.0
@@ -403,7 +403,7 @@ metadata/label = "Basic Stackable Plank"
 [node name="BasicStackableCylinder" parent="StackableSampleGallery" unique_id=777776924 instance=ExtResource("20_stackable")]
 transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 1.25, 0.8, 0)
 mass = 2.6
-physics_material_override = SubResource("PhysicsMaterial_hphoc")
+physics_material_override = SubResource("PhysicsMaterial_ssymk")
 gravity_scale = 5.102041
 angular_damp = 7.5
 profile = ExtResource("23_stackable_cylinder")
@@ -422,7 +422,7 @@ metadata/label = "Basic Stackable Cylinder"
 [node name="BasicStackableCylinder2" parent="StackableSampleGallery" unique_id=41667337 instance=ExtResource("20_stackable")]
 transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 2.05, 0.8, 0)
 mass = 2.6
-physics_material_override = SubResource("PhysicsMaterial_07ver")
+physics_material_override = SubResource("PhysicsMaterial_1kukk")
 gravity_scale = 5.102041
 angular_damp = 7.5
 profile = ExtResource("23_stackable_cylinder")
@@ -441,7 +441,7 @@ metadata/label = "Basic Stackable Cylinder"
 [node name="BasicStackableSphere" parent="StackableSampleGallery" unique_id=1516073744 instance=ExtResource("20_stackable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.65, 0)
 mass = 1.8
-physics_material_override = SubResource("PhysicsMaterial_a8lay")
+physics_material_override = SubResource("PhysicsMaterial_pa1el")
 gravity_scale = 5.102041
 linear_damp = 2.5
 angular_damp = 5.5

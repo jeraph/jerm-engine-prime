@@ -115,14 +115,10 @@ func store_item(target) -> bool:
 	pick_up(target)
 
 	GoblinConsole.say(str(
-		"[HOTBAR GADGET] Equipped slot ",
+		"[HOTBAR] Stored slot ",
 		empty_slot + 1,
-		" | OID ",
-		IdentityGadget.get_object_id(target),
 		" | ",
-		IdentityGadget.get_label(target),
-		" | key=",
-		IdentityGadget.get_key(target)
+		IdentityGadget.format_brief(target)
 	))
 	changed.emit()
 	return true
@@ -196,12 +192,10 @@ func drop_active_item(camera: Camera3D):
 	slots[up_to_bat_slot] = null
 
 	GoblinConsole.say(str(
-		"[HOTBAR GADGET] Dropped slot ",
+		"[HOTBAR] Dropped slot ",
 		up_to_bat_slot + 1,
 		" | ",
-		IdentityGadget.get_label(equipped),
-		" | key=",
-		IdentityGadget.get_key(equipped)
+		IdentityGadget.format_brief(equipped)
 	))
 
 	up_to_bat_slot = -1
@@ -234,14 +228,10 @@ func use_selected(
 		return
 
 	GoblinConsole.say(str(
-		"[HOTBAR GADGET] Use slot ",
+		"[HOTBAR] Use slot ",
 		up_to_bat_slot + 1,
-		" | OID ",
-		IdentityGadget.get_object_id(equipped),
 		" | ",
-		IdentityGadget.get_label(equipped),
-		" | key=",
-		IdentityGadget.get_key(equipped)
+		IdentityGadget.format_brief(equipped)
 	))
 
 	if IdentityGadget.is_mushroom_torch(equipped):
@@ -298,10 +288,8 @@ func collect(target):
 	var gold_value = get_meta_or(target, "gold_value", 0)
 
 	GoblinConsole.say(str(
-		"[HOTBAR GADGET] Collected ",
-		IdentityGadget.get_label(target),
-		" | key=",
-		IdentityGadget.get_key(target)
+		"[HOTBAR] Collected ",
+		IdentityGadget.format_brief(target)
 	))
 
 	if gold_value > 0:
@@ -338,10 +326,10 @@ func equip_mushroom_torch(target) -> bool:
 	pick_up(target)
 
 	GoblinConsole.say(str(
-		"[HOTBAR GADGET] Equipped slot ",
+		"[HOTBAR] Stored slot ",
 		empty_slot + 1,
 		" | ",
-		IdentityGadget.get_label(target)
+		IdentityGadget.format_brief(target)
 	))
 	changed.emit()
 	return true

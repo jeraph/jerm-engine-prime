@@ -362,6 +362,45 @@ static func format_identity(node, prefix := "[IDENTITY GADGET]") -> String:
 	)
 
 
+static func format_brief(node) -> String:
+
+	if node == null:
+		return "Nothing #0"
+
+	var packet: Dictionary = get_identity_packet(node)
+	var signature := str(packet["definition_id"], "/", packet["content_key"])
+
+	if packet["definition_id"] == "none":
+		signature = str(packet["content_key"])
+
+	if packet["content_key"] == "none":
+		signature = str(packet["definition_id"])
+
+	if signature == "none":
+		return str(packet["label"], " #", packet["object_id"])
+
+	return str(
+		packet["label"],
+		" #",
+		packet["object_id"],
+		" | ",
+		signature
+	)
+
+
+static func format_action_list(actions: Array) -> String:
+
+	if actions.is_empty():
+		return "none"
+
+	var action_names: Array[String] = []
+
+	for action in actions:
+		action_names.append(str(action))
+
+	return ",".join(action_names)
+
+
 static func get_meta_or(node, key: String, fallback):
 
 	if node != null and node.has_meta(key):
