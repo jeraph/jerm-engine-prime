@@ -6,6 +6,8 @@ const ACTION_INTERACT = "interact"
 const ACTION_PICKUP = "pickup"
 const ACTION_EQUIP = "equip"
 const ACTION_THROW = "throw"
+const ACTION_PLACE = "place"
+const ACTION_USE = "use"
 
 const DEFINITIONS = {
 	"basic_bomb": {
@@ -92,3 +94,19 @@ static func get_quacktion_intents(definition_id: String) -> Array:
 static func has_action(definition_id: String, action: String) -> bool:
 
 	return get_actions(definition_id).has(action)
+
+
+static func get_primary_use_action(definition_id: String) -> String:
+
+	var actions: Array = get_actions(definition_id)
+
+	if actions.has(ACTION_THROW):
+		return ACTION_THROW
+
+	if actions.has(ACTION_PLACE):
+		return ACTION_PLACE
+
+	if actions.has(ACTION_USE):
+		return ACTION_USE
+
+	return "none"
