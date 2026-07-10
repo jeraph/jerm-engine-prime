@@ -64,8 +64,37 @@ InspectorGadget finds a node
 -> Outcomes happen
 ```
 
+## Full Packet vs Focused Description
+
+Use the full identity packet when a system needs to inspect, debug, display, or understand the whole object.
+
+```gdscript
+IdentityGadget.get_identity_packet(node)
+```
+
+Use a focused action description when a system only needs to answer one interaction question.
+
+```gdscript
+IdentityGadget.describe_for_action(node, ItemBook.ACTION_PICKUP)
+```
+
+The focused description exists so a pickup flow does not need to care about every tag, profile, lore hook, or reaction the object might eventually support.
+
+Example:
+
+```text
+Pickup only needs:
+- label
+- definition_id
+- content_key
+- can_do
+- intents
+```
+
 ## Rule
 
 New systems should ask `IdentityGadget.get_identity_packet(node)` before making decisions about an object.
+
+If the system is responding to one specific action, prefer `IdentityGadget.describe_for_action(node, action)`.
 
 Avoid directly reaching into random metadata unless you are inside the object that owns that metadata.

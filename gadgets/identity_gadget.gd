@@ -269,6 +269,21 @@ static func get_quacktion_intents(node) -> Array:
 	return intents
 
 
+static func describe_for_action(node, action: String) -> Dictionary:
+
+	var packet: Dictionary = get_identity_packet(node)
+
+	return {
+		"node": node,
+		"action": action,
+		"label": packet["label"],
+		"definition_id": packet["definition_id"],
+		"content_key": packet["content_key"],
+		"can_do": can(node, action),
+		"intents": get_quacktion_intents(node),
+	}
+
+
 static func format_identity(node, prefix := "[IDENTITY GADGET]") -> String:
 
 	if node == null:

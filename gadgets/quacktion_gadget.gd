@@ -94,22 +94,24 @@ func request_interaction(
 
 func build_request(actor, target) -> Dictionary:
 
-	var identity: Dictionary = IdentityGadget.get_identity_packet(target)
-	var definition_id: String = identity["definition_id"]
+	var action_summary: Dictionary = IdentityGadget.describe_for_action(
+		target,
+		ItemBook.ACTION_INTERACT
+	)
 
 	return {
 		"actor": actor,
 		"target": target,
-		"identity": identity,
+		"identity": action_summary,
 		"action": ItemBook.ACTION_INTERACT,
-		"definition_id": definition_id,
-		"intents": IdentityGadget.get_quacktion_intents(target),
+		"definition_id": action_summary["definition_id"],
+		"intents": action_summary["intents"],
 	}
 
 
 func gather_blockers(request: Dictionary, hotbar_gadget) -> Array:
 
-	var blockers := []
+	var blockers: Array = []
 	var target = request["target"]
 
 	if (
