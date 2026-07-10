@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://c7leryj518s5e" path="res://gadgets/movement_motor_gadget.gd" id="12_movement_motor"]
 [ext_resource type="Script" uid="uid://6rd6iktqa7ef" path="res://gadgets/equipped_view_gadget.gd" id="13_equipped_view"]
 [ext_resource type="Script" uid="uid://bnhrvyq6173p6" path="res://gadgets/free_look_gadget.gd" id="14_free_look"]
+[ext_resource type="Script" path="res://gadgets/use_gadget.gd" id="15_use"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 
@@ -62,6 +63,9 @@ script = ExtResource("3_inspector")
 
 [node name="HotbarGadget" type="Node" parent="." unique_id=1209985600]
 script = ExtResource("4_hotbar")
+
+[node name="UseGadget" type="Node" parent="."]
+script = ExtResource("15_use")
 
 [node name="FocusGadget" type="Node" parent="." unique_id=406966917]
 script = ExtResource("5_focus")

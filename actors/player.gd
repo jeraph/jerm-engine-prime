@@ -372,10 +372,17 @@ func get_equipped_preview_marker(marker_name: String) -> Node3D:
 
 func use_equipped_item():
 
-	if $HotbarGadget.is_hands_up_to_bat():
-		return
+	var use_gadget: Node = get_node_or_null("UseGadget")
 
-	if $HotbarGadget.get_up_to_bat_item() == null:
+	if use_gadget != null:
+		use_gadget.use_active_item(
+			$HotbarGadget,
+			$InspectorGadget,
+			$Camera3D,
+			[self],
+			$AimGadget,
+			get_equipped_launch_origin_from_gadget()
+		)
 		return
 
 	$HotbarGadget.use_selected(
