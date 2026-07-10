@@ -214,6 +214,8 @@ func build_entry_from_inspector() -> Dictionary:
 		"trigger": trigger,
 		"idle": idle,
 		"outcome": outcome,
+		"impact_kind": get_impact_kind(),
+		"explode_on_impact": get_explode_on_impact(),
 		"shape": get_shape(),
 		"force": get_force_mode(),
 		"force_strength": get_force_strength(),
@@ -245,6 +247,9 @@ func build_entry_from_inspector() -> Dictionary:
 
 	if get_projectile_stick_on_hit():
 		entry["projectile_stick_on_hit"] = get_projectile_stick_on_hit()
+
+	if get_impact_profile() != null:
+		entry["impact_profile"] = get_impact_profile()
 
 	if get_projectile_spread_count() > 1:
 		entry["projectile_spread_count"] = get_projectile_spread_count()
@@ -278,6 +283,8 @@ func set_identity_meta(entry: Dictionary):
 	set_meta("trigger", entry["trigger"])
 	set_meta("idle", entry["idle"])
 	set_meta("outcome", entry["outcome"])
+	set_meta("impact_kind", entry["impact_kind"])
+	set_meta("explode_on_impact", entry["explode_on_impact"])
 	set_meta("force", entry["force"])
 	set_meta("force_strength", entry.get("force_strength", 8.0))
 	set_meta("effects", entry["effects"])
@@ -374,6 +381,8 @@ func set_projectile_meta(entry):
 			str(key).begins_with("projectile_")
 			or str(key).begins_with("explosion_")
 			or str(key).begins_with("delivery_")
+			or str(key).begins_with("impact_")
+			or key == "explode_on_impact"
 		):
 			set_meta(key, entry[key])
 
@@ -388,6 +397,8 @@ func clear_projectile_meta():
 			str(key).begins_with("projectile_")
 			or str(key).begins_with("explosion_")
 			or str(key).begins_with("delivery_")
+			or str(key).begins_with("impact_")
+			or key == "explode_on_impact"
 		):
 			remove_meta(key)
 
@@ -593,6 +604,31 @@ func get_projectile_stick_on_hit() -> bool:
 		return impact_profile.stick_on_hit
 
 	return projectile_stick_on_hit
+
+
+func get_impact_profile():
+
+	return impact_profile
+
+
+func get_impact_kind() -> String:
+
+	var active_impact_profile = get_impact_profile()
+
+	if active_impact_profile is ImpactProfile:
+		return active_impact_profile.impact_kind
+
+	return ImpactGadget.KIND_EXPLODE
+
+
+func get_explode_on_impact() -> bool:
+
+	var active_impact_profile = get_impact_profile()
+
+	if active_impact_profile is ImpactProfile:
+		return active_impact_profile.explode_on_impact
+
+	return true
 
 
 func get_explosion_profile():

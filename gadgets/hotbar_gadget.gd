@@ -5,7 +5,6 @@ signal changed
 const SLOT_COUNT = 5
 const DROP_DISTANCE = 2.5
 const ADMIN_PROJECTILE_SCENE = preload("res://actors/projectiles/admin_projectile.tscn")
-const ADMIN_EXPLOSION_SCENE = preload("res://actors/projectiles/admin_explosion.tscn")
 const MUSHROOM_TORCH_SCENE = preload("res://actors/toys/mushroom_torch.tscn")
 
 @export var max_interact_distance := 3.1
@@ -386,10 +385,10 @@ func place_mushroom_torch(equipped, camera: Camera3D, exclude := [], aim_gadget 
 		parent.add_child(placed)
 		placed.global_position = (hit["position"] as Vector3) + (hit["normal"] as Vector3).normalized() * 0.04
 
-		if placed.has_method("configure_as_world_pickup"):
-			placed.configure_as_world_pickup(hit["normal"] as Vector3)
-		elif placed.has_method("configure_as_planted"):
+		if placed.has_method("configure_as_planted"):
 			placed.configure_as_planted(hit["normal"] as Vector3)
+		elif placed.has_method("configure_as_world_pickup"):
+			placed.configure_as_world_pickup(hit["normal"] as Vector3)
 
 		if up_to_bat_slot != -1:
 			slots[up_to_bat_slot] = null
@@ -406,10 +405,10 @@ func place_mushroom_torch(equipped, camera: Camera3D, exclude := [], aim_gadget 
 	if planted.has_method("copy_settings_from"):
 		planted.copy_settings_from(equipped)
 
-	if planted.has_method("configure_as_world_pickup"):
-		planted.configure_as_world_pickup(hit["normal"] as Vector3)
-	elif planted.has_method("configure_as_planted"):
+	if planted.has_method("configure_as_planted"):
 		planted.configure_as_planted(hit["normal"] as Vector3)
+	elif planted.has_method("configure_as_world_pickup"):
+		planted.configure_as_world_pickup(hit["normal"] as Vector3)
 
 	var remaining_charges: int = charges - 1
 	set_mushroom_torch_charges(equipped, remaining_charges)
@@ -569,13 +568,7 @@ func perform_hitscan(
 		))
 		return
 
-	GoblinConsole.say(str(
-		"[HOTBAR GADGET] ",
-		IdentityGadget.get_label(equipped),
-		" hitscan bonked ",
-		hit["collider"].name
-	))
-	spawn_hitscan_explosion(equipped, hit["position"])
+	ImpactGadget.resolve_hitscan_hit(equipped, hit, get_tree())
 
 
 func get_spread_direction(
@@ -625,26 +618,7 @@ func get_launch_direction_to_crosshair(
 
 func spawn_hitscan_explosion(equipped, explosion_position: Vector3):
 
-	# Hitscan has no traveling projectile body, so the hotbar spawns the pop
-	# receipt directly at the ray hit. Same explosion actor, different delivery.
-	var explosion = ADMIN_EXPLOSION_SCENE.instantiate()
-	var explosion_parent = get_tree().current_scene
-
-	if explosion_parent == null:
-		explosion_parent = get_tree().root
-
-	explosion_parent.add_child(explosion)
-	explosion.global_position = explosion_position
-	explosion.configure(
-		get_meta_or(equipped, "explosion_radius", 1.35),
-		get_meta_or(
-			equipped,
-			"explosion_color",
-			get_meta_or(equipped, "color", Color(1.0, 0.82, 0.28, 0.45))
-		),
-		get_meta_or(equipped, "force", ForceGadget.MODE_PUSH),
-		get_meta_or(equipped, "force_strength", 8.0)
-	)
+	ImpactGadget.spawn_explosion_from_item(equipped, explosion_position, get_tree())
 
 
 func build_ignore_rids(exclude := []) -> Array:

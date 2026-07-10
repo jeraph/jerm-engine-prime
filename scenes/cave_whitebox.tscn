@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" path="res://actors/stackables/admin_stackable.tscn" id="20_stackable"]
 [ext_resource type="PackedScene" uid="uid://cdikwuil6m4g3" path="res://actors/modular/protoramp.tscn" id="21_protoramp"]
 [ext_resource type="PackedScene" uid="uid://n6gqfknyon6x" path="res://assets/Grass/grass_surface.tscn" id="21_rinjn"]
-[ext_resource type="PackedScene" path="res://TEST_ENVIRONMENT/programmatic_npc_walker.tscn" id="22_3qed7"]
 [ext_resource type="PackedScene" uid="uid://dmp0kjr8g7w2d" path="res://actors/modular/proto_storage_chest.tscn" id="22_eaa6p"]
 [ext_resource type="Resource" path="res://profiles/stackables/basic_stackable_plank.tres" id="22_stackable_plank"]
 [ext_resource type="Resource" path="res://profiles/stackables/basic_stackable_cylinder.tres" id="23_stackable_cylinder"]
@@ -356,15 +355,6 @@ prop_linear_damp = 2.5
 prop_angular_damp = 5.5
 metadata/stackable_key = "basic_stackable_sphere"
 metadata/label = "Basic Stackable Sphere"
-
-[node name="ProgrammaticNpcWalker" parent="." unique_id=570964352 instance=ExtResource("22_3qed7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6675897, 0.4350004, -0.70147896)
-turn_smoothing = 0.01
-wander_radius = 6.0
-target_arrival_distance = 2.0
-pause_after_arrival = 1.0
-floor_snap_distance = 0.15
-hip_bob_speed = 1.33
 
 [node name="JunkSpawner2" parent="." unique_id=1221667161 instance=ExtResource("25_junk_spawner")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5649614, 3.5007687, -11.70219)

@@ -1,3 +1,4 @@
+@tool
 extends Resource
 class_name BombProfile
 
@@ -72,6 +73,8 @@ func to_entry_dictionary() -> Dictionary:
 		"trigger": trigger,
 		"idle": idle,
 		"outcome": outcome,
+		"impact_kind": get_impact_kind(),
+		"explode_on_impact": get_explode_on_impact(),
 		"shape": get_shape(),
 		"force": get_force_mode(),
 		"force_strength": get_force_strength(),
@@ -103,6 +106,9 @@ func to_entry_dictionary() -> Dictionary:
 
 	if get_projectile_stick_on_hit():
 		entry["projectile_stick_on_hit"] = get_projectile_stick_on_hit()
+
+	if impact_profile != null:
+		entry["impact_profile"] = impact_profile
 
 	if get_projectile_spread_count() > 1:
 		entry["projectile_spread_count"] = get_projectile_spread_count()
@@ -297,6 +303,22 @@ func get_projectile_stick_on_hit() -> bool:
 		return impact_profile.stick_on_hit
 
 	return projectile_stick_on_hit
+
+
+func get_impact_kind() -> String:
+
+	if impact_profile != null:
+		return impact_profile.impact_kind
+
+	return ImpactGadget.KIND_EXPLODE
+
+
+func get_explode_on_impact() -> bool:
+
+	if impact_profile != null:
+		return impact_profile.explode_on_impact
+
+	return true
 
 
 func get_force_mode() -> String:

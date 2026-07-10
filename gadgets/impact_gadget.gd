@@ -1,0 +1,154 @@
+@tool
+extends Object
+class_name ImpactGadget
+
+const KIND_EXPLODE = "explode"
+const KIND_BOUNCE = "bounce"
+const KIND_STICKY = "sticky"
+const KIND_POOL = "pool"
+const KIND_SPAWN_ITEM = "spawn_item"
+const KIND_BURST = "burst"
+
+const ADMIN_EXPLOSION_SCENE = preload("res://actors/projectiles/admin_explosion.tscn")
+
+static func resolve_projectile_hit(projectile, hit: Dictionary) -> void:
+
+	projectile.global_position = hit["position"]
+	GoblinConsole.say(str(
+		"[IMPACT GADGET] ",
+		get_meta_or(projectile, "label", projectile.name),
+		" bonked ",
+		hit["collider"].name,
+		" | impact=",
+		get_impact_kind(projectile)
+	))
+
+	if should_stick(projectile):
+		stick_projectile(projectile)
+		return
+
+	if should_bounce(projectile):
+		bounce_projectile(projectile, hit)
+		return
+
+	if should_pierce(projectile):
+		pierce_projectile(projectile)
+		return
+
+	if should_explode(projectile):
+		explode_projectile(projectile, projectile.global_position)
+		return
+
+	GoblinConsole.say(str(
+		"[IMPACT GADGET] ",
+		get_impact_kind(projectile),
+		" has no finished resolver yet, using pop fallback"
+	))
+	explode_projectile(projectile, projectile.global_position)
+
+
+static func resolve_timeout(projectile) -> void:
+
+	explode_projectile(projectile, projectile.global_position)
+
+
+static func resolve_hitscan_hit(item, hit: Dictionary, tree: SceneTree) -> void:
+
+	GoblinConsole.say(str(
+		"[IMPACT GADGET] ",
+		IdentityGadget.get_label(item),
+		" hitscan bonked ",
+		hit["collider"].name,
+		" | impact=",
+		get_impact_kind(item)
+	))
+	spawn_explosion_from_item(item, hit["position"], tree)
+
+
+static func should_stick(projectile) -> bool:
+
+	return projectile.stick_on_hit
+
+
+static func should_bounce(projectile) -> bool:
+
+	return projectile.bounce_count > 0
+
+
+static func should_pierce(projectile) -> bool:
+
+	return projectile.pierce_count > 0
+
+
+static func should_explode(projectile) -> bool:
+
+	return projectile.explode_on_impact
+
+
+static func stick_projectile(projectile) -> void:
+
+	projectile.is_stuck = true
+	projectile.velocity = Vector3.ZERO
+
+
+static func bounce_projectile(projectile, hit: Dictionary) -> void:
+
+	projectile.bounce_count -= 1
+	projectile.velocity = projectile.velocity.bounce(hit["normal"]) * projectile.bounce_energy
+	projectile.global_position += hit["normal"] * 0.08
+
+
+static func pierce_projectile(projectile) -> void:
+
+	projectile.pierce_count -= 1
+	projectile.global_position += projectile.velocity.normalized() * 0.12
+
+
+static func explode_projectile(projectile, explosion_position: Vector3) -> void:
+
+	spawn_explosion_from_item(projectile, explosion_position, projectile.get_tree())
+	projectile.queue_free()
+
+
+static func spawn_explosion_from_item(item, explosion_position: Vector3, tree: SceneTree) -> void:
+
+	var explosion = ADMIN_EXPLOSION_SCENE.instantiate()
+	var explosion_parent = tree.current_scene
+
+	if explosion_parent == null:
+		explosion_parent = tree.root
+
+	explosion_parent.add_child(explosion)
+	explosion.global_position = explosion_position
+	explosion.configure(
+		get_meta_or(item, "explosion_radius", 1.35),
+		get_meta_or(
+			item,
+			"explosion_color",
+			get_meta_or(item, "color", Color(1.0, 0.82, 0.28, 0.45))
+		),
+		get_meta_or(item, "force", ForceGadget.MODE_PUSH),
+		get_meta_or(item, "force_strength", 8.0)
+	)
+
+
+static func get_impact_kind(item) -> String:
+
+	if item != null and item.has_meta("impact_profile"):
+		var profile = item.get_meta("impact_profile")
+
+		if profile is ImpactProfile:
+			return profile.impact_kind
+
+	if item != null and item.get("impact_kind") != null:
+		return item.get("impact_kind")
+
+	return get_meta_or(item, "impact_kind", KIND_EXPLODE)
+
+
+static func get_meta_or(item, key: String, fallback):
+
+	if item != null and item.has_meta(key):
+		return item.get_meta(key)
+
+	return fallback

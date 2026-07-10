@@ -1,7 +1,5 @@
 extends Node3D
 
-const ADMIN_EXPLOSION_SCENE = preload("res://actors/projectiles/admin_explosion.tscn")
-
 @export var speed := 28.0
 @export var max_lifetime := 4.0
 
@@ -13,6 +11,8 @@ var bounce_count := 0
 var bounce_energy := 0.8
 var pierce_count := 0
 var stick_on_hit := false
+var explode_on_impact := true
+var impact_kind := ImpactGadget.KIND_EXPLODE
 var is_stuck := false
 var explosion_radius := 1.35
 var explosion_color := Color(1.0, 0.82, 0.28, 0.45)
@@ -60,7 +60,7 @@ func _physics_process(delta):
 	lifetime += delta
 
 	if lifetime >= max_lifetime:
-		explode_and_die()
+		ImpactGadget.resolve_timeout(self)
 		return
 
 	if is_stuck:
@@ -132,6 +132,8 @@ func read_projectile_recipe(item):
 	bounce_energy = get_meta_or(item, "projectile_bounce_energy", bounce_energy)
 	pierce_count = get_meta_or(item, "projectile_pierce_count", 0)
 	stick_on_hit = get_meta_or(item, "projectile_stick_on_hit", false)
+	explode_on_impact = get_meta_or(item, "explode_on_impact", true)
+	impact_kind = get_meta_or(item, "impact_kind", ImpactGadget.KIND_EXPLODE)
 	explosion_radius = get_meta_or(item, "explosion_radius", explosion_radius)
 	explosion_color = get_meta_or(
 		item,
@@ -152,55 +154,17 @@ func get_meta_or(item, key: String, fallback):
 
 func handle_hit(hit):
 
-	global_position = hit["position"]
-	GoblinConsole.say(str(
-		"[ADMIN PROJECTILE] ",
-		get_meta_or(self, "label", name),
-		" bonked ",
-		hit["collider"].name
-	))
-
-	if stick_on_hit:
-		is_stuck = true
-		velocity = Vector3.ZERO
-		return
-
-	if bounce_count > 0:
-		bounce_count -= 1
-		velocity = velocity.bounce(hit["normal"]) * bounce_energy
-		global_position += hit["normal"] * 0.08
-		return
-
-	if pierce_count > 0:
-		pierce_count -= 1
-		global_position += velocity.normalized() * 0.12
-		return
-
-	explode_and_die()
+	ImpactGadget.resolve_projectile_hit(self, hit)
 
 
 func explode_and_die():
 
-	spawn_explosion(global_position)
-	queue_free()
+	ImpactGadget.explode_projectile(self, global_position)
 
 
 func spawn_explosion(explosion_position: Vector3):
 
-	var explosion = ADMIN_EXPLOSION_SCENE.instantiate()
-	var explosion_parent = get_tree().current_scene
-
-	if explosion_parent == null:
-		explosion_parent = get_tree().root
-
-	explosion_parent.add_child(explosion)
-	explosion.global_position = explosion_position
-	explosion.configure(
-		explosion_radius,
-		explosion_color,
-		explosion_force_mode,
-		explosion_force_strength
-	)
+	ImpactGadget.spawn_explosion_from_item(self, explosion_position, get_tree())
 
 
 func check_for_hit(start_position: Vector3, end_position: Vector3):

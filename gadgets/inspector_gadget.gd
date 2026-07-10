@@ -30,7 +30,7 @@ func peek(camera: Camera3D, exclude := [], aim_gadget = null):
 		origin,
 		target
 	)
-	query.exclude = exclude
+	query.exclude = build_ignore_rids(exclude)
 
 	var hit = (
 		camera
@@ -60,3 +60,16 @@ func get_aim_direction(camera: Camera3D, aim_gadget = null) -> Vector3:
 		return aim_gadget.get_aim_direction(camera)
 
 	return -camera.global_transform.basis.z
+
+
+func build_ignore_rids(exclude := []) -> Array:
+
+	var rids := []
+
+	for node in exclude:
+		if node is RID:
+			rids.append(node)
+		elif node is CollisionObject3D:
+			rids.append(node.get_rid())
+
+	return rids

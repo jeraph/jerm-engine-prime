@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dgwe8yb1pnbiv"]
-
-[ext_resource type="Script" path="res://actors/coins/coin_spawner.gd" id="1_coin_spawner"]
-
-[node name="CoinSpawner" type="Node3D" unique_id=810468313]
-script = ExtResource("1_coin_spawner")
