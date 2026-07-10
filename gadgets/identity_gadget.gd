@@ -60,30 +60,73 @@ static func get_object_id(node) -> int:
 
 static func get_key(node) -> String:
 
+	var definition_id: String = get_definition_id(node)
+
+	if definition_id != "none":
+		return definition_id
+
+	return get_content_key(node)
+
+
+static func get_definition_id(node) -> String:
+
+	if node == null:
+		return "none"
+
+	if node.has_method("get_definition_id"):
+		return str(node.get_definition_id())
+
+	return str(get_meta_or(node, "definition_id", "none"))
+
+
+static func get_content_key(node) -> String:
+
 	if node == null:
 		return "none"
 
 	return get_meta_or(
 		node,
-		"definition_id",
+		"glossary_key",
 		get_meta_or(
 			node,
-			"glossary_key",
+			"bomb_key",
 			get_meta_or(
 				node,
-				"bomb_key",
+				"stackable_key",
 				get_meta_or(
 					node,
-					"stackable_key",
-					get_meta_or(
-						node,
-						"gear_key",
-						get_meta_or(node, "tool_key", "none")
-					)
+					"gear_key",
+					get_meta_or(node, "tool_key", "none")
 				)
 			)
 		)
 	)
+
+
+static func get_instance_id_string(node) -> String:
+
+	if node == null:
+		return "none"
+
+	if node.has_method("get_instance_id_string"):
+		return str(node.get_instance_id_string())
+
+	return str(get_meta_or(node, "instance_id", node.get_instance_id()))
+
+
+static func get_source_keys(node) -> Dictionary:
+
+	if node == null:
+		return {}
+
+	return {
+		"definition_id": get_definition_id(node),
+		"glossary_key": get_meta_or(node, "glossary_key", "none"),
+		"bomb_key": get_meta_or(node, "bomb_key", "none"),
+		"stackable_key": get_meta_or(node, "stackable_key", "none"),
+		"gear_key": get_meta_or(node, "gear_key", "none"),
+		"tool_key": get_meta_or(node, "tool_key", "none"),
+	}
 
 
 static func get_label(node) -> String:
@@ -115,6 +158,12 @@ static func get_tags(node) -> Array:
 	if node == null:
 		return []
 
+	var definition_id: String = get_definition_id(node)
+	var definition_tags: Array = ItemBook.get_property_tags(definition_id)
+
+	if not definition_tags.is_empty():
+		return definition_tags
+
 	return get_meta_or(node, "tags", [])
 
 
@@ -123,7 +172,63 @@ static func get_interactions(node) -> Array:
 	if node == null:
 		return []
 
+	var definition_id: String = get_definition_id(node)
+	var actions: Array = ItemBook.get_actions(definition_id)
+
+	if not actions.is_empty():
+		return actions
+
 	return get_meta_or(node, "interactions", [])
+
+
+static func get_reaction_tags(node) -> Array:
+
+	if node == null:
+		return []
+
+	var definition_id: String = get_definition_id(node)
+	var reaction_tags: Array = ItemBook.get_reaction_tags(definition_id)
+
+	if not reaction_tags.is_empty():
+		return reaction_tags
+
+	return get_meta_or(node, "reaction_tags", [])
+
+
+static func get_identity_packet(node) -> Dictionary:
+
+	if node == null:
+		return {
+			"object_id": 0,
+			"instance_id": "none",
+			"definition_id": "none",
+			"content_key": "none",
+			"key": "none",
+			"label": "Nothing",
+			"kind": "unknown",
+			"category": "unknown",
+			"tags": [],
+			"reaction_tags": [],
+			"actions": [],
+			"source_keys": {},
+			"node": null,
+		}
+
+	return {
+		"object_id": get_object_id(node),
+		"instance_id": get_instance_id_string(node),
+		"definition_id": get_definition_id(node),
+		"content_key": get_content_key(node),
+		"key": get_key(node),
+		"label": get_label(node),
+		"kind": get_kind(node),
+		"category": get_category(node),
+		"tags": get_tags(node),
+		"reaction_tags": get_reaction_tags(node),
+		"actions": get_interactions(node),
+		"source_keys": get_source_keys(node),
+		"node": node,
+	}
 
 
 static func has_interaction(node, interaction: String) -> bool:
@@ -136,22 +241,26 @@ static func format_identity(node, prefix := "[IDENTITY GADGET]") -> String:
 	if node == null:
 		return str(prefix, " NONE")
 
+	var packet: Dictionary = get_identity_packet(node)
+
 	return str(
 		prefix,
 		" OID ",
-		get_object_id(node),
+		packet["object_id"],
 		" | ",
-		get_label(node),
+		packet["label"],
 		" | kind=",
-		get_kind(node),
+		packet["kind"],
 		" | category=",
-		get_category(node),
+		packet["category"],
 		" | key=",
-		get_key(node),
+		packet["key"],
+		" | content=",
+		packet["content_key"],
 		" | can=",
-		get_interactions(node),
+		packet["actions"],
 		" | tags=",
-		get_tags(node),
+		packet["tags"],
 		" | node=",
 		node.name
 	)

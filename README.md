@@ -82,10 +82,12 @@ The code is allowed to have personality. It should not feel sterile. But persona
 
 Current working pieces include:
 - Identity / Inspector system.
+- Identity contract packets for interactable objects.
 - Glossary-driven collectibles.
 - Hotbar with UpToBat / OnBench logic.
 - Crosshair and console HUD.
 - DefaultBomb.
+- Sticky Grip Bomb placeholder profile.
 - Basic bomb profiles.
 - Stackable world prop profiles.
 - Basic delivery cards: Lob, Shotgun, Missile, Hitscan, Beam.

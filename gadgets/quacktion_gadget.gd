@@ -35,12 +35,15 @@ func request_interaction(
 	var request := build_request(actor, target)
 	var definition_id: String = request["definition_id"]
 	var item_intents: Array = request["item_intents"]
+	var identity: Dictionary = request["identity"]
 
 	GoblinConsole.say(str(
 		"[QUACKTION] Target found: ",
-		IdentityGadget.get_label(target),
+		identity["label"],
 		" | definition=",
-		definition_id
+		definition_id,
+		" | content=",
+		identity["content_key"]
 	))
 
 	GoblinConsole.say("[QUACKTION] Asking blockers...")
@@ -58,14 +61,14 @@ func request_interaction(
 	if item_intents.is_empty():
 		GoblinConsole.say(str(
 			"[",
-			IdentityGadget.get_label(target).to_upper(),
+			identity["label"].to_upper(),
 			"] I care, but I do not have a useful intent yet"
 		))
 		return false
 
 	GoblinConsole.say(str(
 		"[",
-		IdentityGadget.get_label(target).to_upper(),
+		identity["label"].to_upper(),
 		"] I care. My definition says I can ",
 		item_intents
 	))
@@ -73,7 +76,7 @@ func request_interaction(
 	if hotbar_gadget != null and hotbar_gadget.can_store_item(target):
 		GoblinConsole.say(str(
 			"[HOTBAR GADGET] I care. I can store ",
-			IdentityGadget.get_label(target)
+			identity["label"]
 		))
 	else:
 		GoblinConsole.say("[QUACKTION] No system can fulfill this yet")
@@ -91,16 +94,18 @@ func request_interaction(
 
 func build_request(actor, target) -> Dictionary:
 
-	var definition_id := ItemBook.get_definition_id(target)
+	var identity: Dictionary = IdentityGadget.get_identity_packet(target)
+	var definition_id: String = identity["definition_id"]
 
 	return {
 		"actor": actor,
 		"target": target,
+		"identity": identity,
 		"action": ItemBook.ACTION_INTERACT,
 		"definition_id": definition_id,
-		"property_tags": ItemBook.get_property_tags(definition_id),
-		"reaction_tags": ItemBook.get_reaction_tags(definition_id),
-		"actions": ItemBook.get_actions(definition_id),
+		"property_tags": identity["tags"],
+		"reaction_tags": identity["reaction_tags"],
+		"actions": identity["actions"],
 		"item_intents": ItemBook.get_quacktion_intents(definition_id),
 	}
 
