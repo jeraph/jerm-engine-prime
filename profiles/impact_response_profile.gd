@@ -11,3 +11,5 @@ class_name ImpactResponseProfile
 @export var zone_radius := 2.25
 @export var zone_lifetime := 5.0
 @export var zone_color := Color(0.0, 0.0, 0.0, 0.5)
+@export var patch_count := 12
+@export var patch_radius := 2.25

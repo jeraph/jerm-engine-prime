@@ -13,3 +13,5 @@ stick_on_hit = false
 zone_radius = 2.25
 zone_lifetime = 5.0
 zone_color = Color(0, 0, 0, 0.5)
+patch_count = 12
+patch_radius = 2.25

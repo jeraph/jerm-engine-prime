@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://actors/toys/poison_mushroom.gd" id="1_poison"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_poison_mushroom"]
+friction = 2.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_poison_mushroom"]
+radius = 0.18
+height = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stem"]
+albedo_color = Color(0.5, 0.55, 0.46, 1)
+roughness = 0.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_stem"]
+radius = 0.035
+height = 0.38
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cap"]
+albedo_color = Color(0.55, 0.2, 0.95, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_cap"]
+radius = 0.12
+height = 0.24
+
+[node name="PoisonMushroom" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_poison_mushroom")
+gravity_scale = 0.0
+linear_damp = 2.5
+angular_damp = 8.0
+script = ExtResource("1_poison")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19142438, 0)
+shape = SubResource("CapsuleShape3D_poison_mushroom")
+
+[node name="Mushroom1" type="Node3D" parent="."]
+
+[node name="Stem" type="MeshInstance3D" parent="Mushroom1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+material_override = SubResource("StandardMaterial3D_stem")
+mesh = SubResource("CapsuleMesh_stem")
+
+[node name="Cap" type="MeshInstance3D" parent="Mushroom1"]
+transform = Transform3D(1.15, 0, 0, 0, 0.65, 0, 0, 0, 1.15, 0, 0.34, 0)
+material_override = SubResource("StandardMaterial3D_cap")
+mesh = SubResource("SphereMesh_cap")
