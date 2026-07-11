@@ -21,32 +21,6 @@ func begin_for_current_tool():
 	if player == null or camera == null or aim_gadget == null:
 		return
 
-	var melee_weapon_gadget: MeleeWeaponGadget = (
-		player.get_node_or_null("MeleeWeaponGadget") as MeleeWeaponGadget
-	)
-
-	if (
-		melee_weapon_gadget != null
-		and melee_weapon_gadget.is_melee_weapon(player.get_up_to_bat_item())
-	):
-		var marker: Node3D = player.get_equipped_preview_marker("RMB_Position")
-
-		if marker == null:
-			marker = player.get_equipped_preview_marker("RMB_position")
-
-		if marker != null:
-			aim_gadget.begin_free_aim_at_screen_position(
-				player.get_viewport(),
-				camera.unproject_position(marker.global_position)
-			)
-			return
-
-		aim_gadget.begin_free_aim(
-			player.get_viewport(),
-			melee_weapon_gadget.rmb_cursor_start_offset
-		)
-		return
-
 	aim_gadget.begin_free_aim(player.get_viewport())
 
 

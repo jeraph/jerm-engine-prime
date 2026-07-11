@@ -47,9 +47,6 @@ const MOUSE_SENSITIVITY = 0.003
 @export var scoop_hand_radius := 0.09
 @export var scoop_hand_forward_radius := 0.12
 @export var scoop_hand_cycles := 0.65
-@export var melee_left_hand_grip_offset := Vector3(-0.08, 0.0, 0.0)
-@export var melee_right_hand_grip_offset := Vector3(0.08, 0.0, 0.0)
-@export_range(0.0, 40.0, 0.5) var melee_hand_follow_speed := 30.0
 
 @export_group("Equipped View")
 @export var equipped_preview_position := Vector3(0.0, -0.29, -0.6)
@@ -171,11 +168,6 @@ func _input(event):
 				hand_gadget.release_held()
 				sync_equipped_view_from_gadget()
 
-			var melee_weapon_gadget = get_node_or_null("MeleeWeaponGadget")
-
-			if melee_weapon_gadget != null:
-				melee_weapon_gadget.end_primary()
-
 			return
 
 		var hand_gadget = get_node_or_null("HandGadget")
@@ -219,15 +211,6 @@ func _input(event):
 				$FocusGadget.clear_focus()
 				return
 
-			return
-
-		var melee_weapon_gadget = get_node_or_null("MeleeWeaponGadget")
-
-		if (
-			melee_weapon_gadget != null
-			and melee_weapon_gadget.is_melee_weapon($HotbarGadget.get_active_item())
-		):
-			melee_weapon_gadget.begin_primary(equipped_preview_root, $AimGadget)
 			return
 
 		use_equipped_item()
@@ -306,38 +289,7 @@ func _input(event):
 
 func begin_free_aim_for_current_tool():
 
-	var melee_weapon_gadget: MeleeWeaponGadget = (
-		get_node_or_null("MeleeWeaponGadget") as MeleeWeaponGadget
-	)
-
-	if (
-		melee_weapon_gadget != null
-		and melee_weapon_gadget.is_melee_weapon($HotbarGadget.get_active_item())
-	):
-		var marker: Node3D = get_equipped_preview_marker("RMB_Position")
-
-		if marker == null:
-			marker = get_equipped_preview_marker("RMB_position")
-
-		if marker != null:
-			$AimGadget.begin_free_aim_at_screen_position(
-				get_viewport(),
-				$Camera3D.unproject_position(marker.global_position)
-			)
-			return
-
-		$AimGadget.begin_free_aim(
-			get_viewport(),
-			melee_weapon_gadget.rmb_cursor_start_offset
-		)
-		return
-
 	$AimGadget.begin_free_aim(get_viewport())
-
-
-func get_melee_strafe_intent() -> float:
-
-	return get_movement_input_dir().x
 
 
 func get_movement_input_dir() -> Vector2:
@@ -525,19 +477,6 @@ func _physics_process(delta):
 		)
 
 	update_scoop_hand_animation(delta)
-
-	var melee_weapon_gadget = get_node_or_null("MeleeWeaponGadget")
-
-	if melee_weapon_gadget != null:
-		melee_weapon_gadget.update_melee(
-			delta,
-			$HotbarGadget,
-			$AimGadget,
-			$Camera3D,
-			get_viewport(),
-			equipped_preview_root,
-			get_melee_strafe_intent()
-		)
 
 	var equipped_view_gadget: EquippedViewGadget = (
 		get_node_or_null("EquippedViewGadget") as EquippedViewGadget
@@ -953,22 +892,13 @@ func update_equipped_item_hands(delta: float):
 	if equipped_preview_root == null or not equipped_preview_root.visible:
 		return
 
-	var melee_weapon_gadget: MeleeWeaponGadget = (
-		get_node_or_null("MeleeWeaponGadget") as MeleeWeaponGadget
-	)
-	var equipped: Node = $HotbarGadget.get_active_item() as Node
-	var is_melee_weapon := (
-		melee_weapon_gadget != null
-		and melee_weapon_gadget.is_melee_weapon(equipped)
-	)
-
 	if hand_animation_tween != null and hand_animation_tween.is_valid():
 		hand_animation_tween.kill()
 
 	var follow_t: float = 1.0
 
-	if melee_hand_follow_speed > 0.0:
-		follow_t = 1.0 - exp(-melee_hand_follow_speed * delta)
+	if equipped_movement_follow_speed > 0.0:
+		follow_t = 1.0 - exp(-equipped_movement_follow_speed * delta)
 
 	var left_hand := get_left_hand_node()
 	var right_hand := get_right_hand_node()
@@ -977,11 +907,11 @@ func update_equipped_item_hands(delta: float):
 		return
 
 	left_hand.position = left_hand.position.lerp(
-		get_left_equipped_hand_grip_position(is_melee_weapon),
+		get_left_equipped_hand_grip_position(),
 		follow_t
 	)
 	right_hand.position = right_hand.position.lerp(
-		get_right_equipped_hand_grip_position(is_melee_weapon),
+		get_right_equipped_hand_grip_position(),
 		follow_t
 	)
 
@@ -1036,7 +966,7 @@ func get_equipped_view_target_offset() -> Vector3:
 	)
 
 
-func get_left_equipped_hand_grip_position(allow_melee_fallback: bool) -> Vector3:
+func get_left_equipped_hand_grip_position() -> Vector3:
 
 	var left_marker: Node3D = get_equipped_preview_marker("LH_Position")
 	var left_hand := get_left_hand_node()
@@ -1044,28 +974,16 @@ func get_left_equipped_hand_grip_position(allow_melee_fallback: bool) -> Vector3
 	if left_marker != null and left_hand != null:
 		return get_preview_marker_position_with_hand_delay(left_marker, left_hand)
 
-	if allow_melee_fallback and left_hand != null:
-		return get_equipped_preview_point_with_hand_delay(
-			melee_left_hand_grip_offset,
-			left_hand
-		)
-
 	return left_hand_hold_position + equipped_hand_movement_offset
 
 
-func get_right_equipped_hand_grip_position(allow_melee_fallback: bool) -> Vector3:
+func get_right_equipped_hand_grip_position() -> Vector3:
 
 	var right_marker: Node3D = get_equipped_preview_marker("RH_Position")
 	var right_hand := get_right_hand_node()
 
 	if right_marker != null and right_hand != null:
 		return get_preview_marker_position_with_hand_delay(right_marker, right_hand)
-
-	if allow_melee_fallback and right_hand != null:
-		return get_equipped_preview_point_with_hand_delay(
-			melee_right_hand_grip_offset,
-			right_hand
-		)
 
 	return right_hand_hold_position + equipped_hand_movement_offset
 
@@ -1135,14 +1053,6 @@ func sync_equipped_view():
 	apply_equipped_preview_socket()
 	sync_equipped_light(equipped)
 	sync_equipped_fog(equipped)
-
-	var melee_weapon_gadget = get_node_or_null("MeleeWeaponGadget")
-
-	if (
-		melee_weapon_gadget != null
-		and melee_weapon_gadget.is_melee_weapon(equipped)
-	):
-		melee_weapon_gadget.reset_pose(equipped_preview_root)
 
 	animate_hands_to_hold_item()
 

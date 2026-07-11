@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://bb7wmod0tvwv7" path="res://gadgets/hand_gadget.gd" id="6_hand"]
 [ext_resource type="Script" uid="uid://6tu6sc80506m" path="res://gadgets/junk_scoop_gadget.gd" id="7_junk_scoop"]
 [ext_resource type="Script" uid="uid://cs408xpa4nih4" path="res://gadgets/wall_traversal_gadget.gd" id="8_wall_traversal"]
-[ext_resource type="Script" uid="uid://jymntjligxoq" path="res://gadgets/melee_weapon_gadget.gd" id="9_melee_weapon"]
 [ext_resource type="Script" uid="uid://b12mu3tfvl3h4" path="res://gadgets/gear_gadget.gd" id="10_gear"]
 [ext_resource type="Script" uid="uid://c1d7egjv26nys" path="res://gadgets/quacktion_gadget.gd" id="11_quacktion"]
 [ext_resource type="Script" uid="uid://c7leryj518s5e" path="res://gadgets/movement_motor_gadget.gd" id="12_movement_motor"]
@@ -84,9 +83,6 @@ script = ExtResource("7_junk_scoop")
 
 [node name="WallTraversalGadget" type="Node" parent="." unique_id=1949915387]
 script = ExtResource("8_wall_traversal")
-
-[node name="MeleeWeaponGadget" type="Node" parent="." unique_id=1108846888]
-script = ExtResource("9_melee_weapon")
 
 [node name="GearGadget" type="Node" parent="." unique_id=1953528586]
 script = ExtResource("10_gear")

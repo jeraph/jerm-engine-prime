@@ -30,7 +30,6 @@
 [ext_resource type="Texture2D" uid="uid://3lvnhhg0y1jr" path="res://assets/skybox/Painterly Sky BGs (177).png" id="29_skybox"]
 [ext_resource type="PackedScene" uid="uid://bo31p0botrchn" path="res://actors/toys/mushroom_torch.tscn" id="30_mushroom_torch"]
 [ext_resource type="Resource" path="res://profiles/impact_responses/basic_pool_response.tres" id="32_0wel1"]
-[ext_resource type="PackedScene" uid="uid://bcp5uu8myef7c" path="res://actors/toys/admin_melee_weapon_depth_prototype.tscn" id="32_depth_melee"]
 [ext_resource type="PackedScene" uid="uid://db8sjbeqfjvoq" path="res://actors/toys/wall_glove.tscn" id="33_wall_glove"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_cave"]
@@ -501,9 +500,6 @@ ramp_width = 4.5
 
 [node name="ProtoStorageChest" parent="." unique_id=28103445 instance=ExtResource("22_eaa6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.244563, 0, -2.9595003)
-
-[node name="BasicDepthMeleePrototype" parent="." unique_id=2087910522 instance=ExtResource("32_depth_melee")]
-transform = Transform3D(1, 0, 0, 0, 0.82408667, -0.56646377, 0, 0.56646377, 0.82408667, -0.5807766, 0.30347326, -2.2004275)
 
 [node name="DefaultBomb" parent="." unique_id=1743761864 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7387712, 0.275, -1.0440216)

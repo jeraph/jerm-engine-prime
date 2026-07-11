@@ -223,11 +223,6 @@ static func is_mushroom_torch(node) -> bool:
 	return is_tool(node, "mushroom_torch")
 
 
-static func is_melee_weapon(node) -> bool:
-
-	return is_tool(node, "melee_weapon")
-
-
 static func can_collect(node) -> bool:
 
 	return has_interaction(node, "collect")
