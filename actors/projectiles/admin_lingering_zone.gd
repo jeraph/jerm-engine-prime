@@ -6,9 +6,7 @@ extends Area3D
 @export var footprint_color := Color(0.0, 0.0, 0.0, 0.5)
 
 var age := 0.0
-var dome_mesh: MeshInstance3D
 var footprint_mesh: MeshInstance3D
-var zone_material: StandardMaterial3D
 var footprint_material: StandardMaterial3D
 var collision_shape: CollisionShape3D
 
@@ -27,17 +25,6 @@ func _ready():
 	sphere_shape.radius = radius
 	collision_shape.shape = sphere_shape
 	add_child(collision_shape)
-
-	dome_mesh = MeshInstance3D.new()
-	dome_mesh.name = "ZoneDome"
-	var dome := SphereMesh.new()
-	dome.radius = radius
-	dome.height = radius * 2.0
-	dome_mesh.mesh = dome
-	add_child(dome_mesh)
-
-	zone_material = make_zone_material(zone_color)
-	dome_mesh.material_override = zone_material
 
 	footprint_mesh = MeshInstance3D.new()
 	footprint_mesh.name = "ZoneFootprint"
@@ -61,7 +48,6 @@ func _process(delta):
 	var progress := clampf(age / lifetime, 0.0, 1.0)
 	var alpha_scale := 1.0 - EasingGadget.ease_in_cubic(progress)
 
-	set_material_alpha(zone_material, zone_color.a * alpha_scale)
 	set_material_alpha(footprint_material, footprint_color.a * alpha_scale)
 
 	if progress >= 1.0:
@@ -82,16 +68,9 @@ func configure(
 	if collision_shape != null and collision_shape.shape is SphereShape3D:
 		collision_shape.shape.radius = radius
 
-	if dome_mesh != null and dome_mesh.mesh is SphereMesh:
-		dome_mesh.mesh.radius = radius
-		dome_mesh.mesh.height = radius * 2.0
-
 	if footprint_mesh != null and footprint_mesh.mesh is CylinderMesh:
 		footprint_mesh.mesh.top_radius = radius
 		footprint_mesh.mesh.bottom_radius = radius
-
-	if zone_material != null:
-		zone_material.albedo_color = zone_color
 
 	if footprint_material != null:
 		footprint_material.albedo_color = footprint_color

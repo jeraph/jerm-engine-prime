@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://bn6bihvvw2jpm" path="res://actors/player.tscn" id="28_player_scene"]
 [ext_resource type="Texture2D" uid="uid://3lvnhhg0y1jr" path="res://assets/skybox/Painterly Sky BGs (177).png" id="29_skybox"]
 [ext_resource type="PackedScene" uid="uid://bo31p0botrchn" path="res://actors/toys/mushroom_torch.tscn" id="30_mushroom_torch"]
+[ext_resource type="Resource" path="res://profiles/impact_responses/basic_pool_response.tres" id="32_0wel1"]
 [ext_resource type="PackedScene" uid="uid://bcp5uu8myef7c" path="res://actors/toys/admin_melee_weapon_depth_prototype.tscn" id="32_depth_melee"]
 [ext_resource type="PackedScene" uid="uid://db8sjbeqfjvoq" path="res://actors/toys/wall_glove.tscn" id="33_wall_glove"]
 
@@ -89,9 +90,6 @@ environment = SubResource("Environment_cave")
 
 [node name="OuterWalls" type="Node3D" parent="WhiteboxGeometry" unique_id=2075839057]
 
-[node name="BackWall" parent="WhiteboxGeometry/OuterWalls" unique_id=549651046 instance=ExtResource("19_wall")]
-transform = Transform3D(1.0588362, 0, 0, 0, 1, 0, 0, 0, 13.185011, 0.2504139, 0, -17.41132)
-
 [node name="BackWall2" parent="WhiteboxGeometry/OuterWalls" unique_id=1203073103 instance=ExtResource("19_wall")]
 transform = Transform3D(1.0588362, 0, 0, 0, 0.387798, 0, 0, 0, 12.387598, 0.2504139, -1.3799076, -12.020786)
 
@@ -99,7 +97,7 @@ transform = Transform3D(1.0588362, 0, 0, 0, 0.387798, 0, 0, 0, 12.387598, 0.2504
 transform = Transform3D(0.4905506, 0, 0, 0, 0.387798, 0, 0, 0, 12.387598, 5.9780674, 0.6446686, -12.020786)
 
 [node name="LeftWall" parent="WhiteboxGeometry/OuterWalls" unique_id=714833643 instance=ExtResource("19_wall")]
-transform = Transform3D(-1.0661306e-07, 0, -0.99999994, 0, 3.273074, 0, 2.4390225, 0, -4.3711385e-08, -18.921408, 0, -15.010711)
+transform = Transform3D(-1.0661306e-07, 0, -0.99999994, 0, 3.273074, 0, 2.4390225, 0, -4.3711385e-08, -18.921564, 0, -15.003562)
 wall_length = 30.0
 
 [node name="LeftWall2" parent="WhiteboxGeometry/OuterWalls" unique_id=1295168532 instance=ExtResource("19_wall")]
@@ -115,10 +113,13 @@ transform = Transform3D(2.2184901, 0, 0, 0, 3.273074, 0, -7.057801e-15, 0, 1, 5.
 wall_length = 30.0
 
 [node name="ProtoWall" parent="WhiteboxGeometry/OuterWalls" unique_id=864623201 instance=ExtResource("19_wall")]
-transform = Transform3D(0.05965154, 0, 0, 0, 1.0000006, 0, 0, 0, 37.26359, -9.644148, -0.025000572, -30.001753)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.917556, -0.025000572, -30.001753)
+wall_length = 27.0
+wall_thickness = 1.0
 
-[node name="ProtoWall2" parent="WhiteboxGeometry/OuterWalls" unique_id=960713637 instance=ExtResource("19_wall")]
-transform = Transform3D(0.05965154, 0, 0, 0, 1.0000006, 0, 0, 0, 74.52718, 10.355852, -0.025000572, -36.001755)
+[node name="ProtoWall2" parent="WhiteboxGeometry/OuterWalls" unique_id=2072161900 instance=ExtResource("19_wall")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.355852, -0.025000572, -30.001753)
+wall_length = 27.0
 
 [node name="ProtoWall3" parent="WhiteboxGeometry/OuterWalls" unique_id=1015008180 instance=ExtResource("6_eaa6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.4150677, 1.800991, 25.465944, -17.618908)
@@ -128,6 +129,11 @@ wall_thickness = 32.0
 
 [node name="Node3D" parent="WhiteboxGeometry/OuterWalls" unique_id=1362135032 instance=ExtResource("7_t67w6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12290764, 0, -67.87493)
+
+[node name="ProtoWall4" parent="WhiteboxGeometry/OuterWalls" unique_id=783846710 instance=ExtResource("19_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56641793, 0, -16.735455)
+wall_length = 22.0
+wall_thickness = 5.0
 
 [node name="Player" parent="." unique_id=1518319437 instance=ExtResource("28_player_scene")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -501,6 +507,7 @@ transform = Transform3D(1, 0, 0, 0, 0.82408667, -0.56646377, 0, 0.56646377, 0.82
 
 [node name="DefaultBomb" parent="." unique_id=1743761864 instance=ExtResource("10_bomb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7387712, 0.275, -1.0440216)
+impact_response_profile = ExtResource("32_0wel1")
 color = Color(0.6447043, 0.42088416, 0.7422702, 1)
 explosion_radius = 4.0
 explosion_color = Color(1, 0.82, 0.28, 0.45)
