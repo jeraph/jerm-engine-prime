@@ -8,7 +8,7 @@
 [sub_resource type="Environment" id="Environment_training"]
 background_mode = 1
 background_color = Color(0.91, 0.925, 0.94, 1)
-ambient_light_source = 3
+ambient_light_source = 1
 ambient_light_color = Color(0.82, 0.86, 0.92, 1)
 ambient_light_energy = 0.65
 reflected_light_source = 2
@@ -22,6 +22,9 @@ ssao_intensity = 1.0
 [sub_resource type="StandardMaterial3D" id="Material_floor"]
 albedo_color = Color(0.86, 0.88, 0.91, 1)
 roughness = 0.92
+
+[sub_resource type="PlaneMesh" id="Mesh_floor"]
+size = Vector2(500, 500)
 
 [sub_resource type="BoxShape3D" id="Shape_floor"]
 size = Vector3(500, 1, 500)
@@ -66,7 +69,7 @@ collision_mask = 0
 [node name="FloorMesh" type="MeshInstance3D" parent="Floor"]
 position = Vector3(0, 0.5, 0)
 material_override = SubResource("Material_floor")
-mesh = PlaneMesh.new()
+mesh = SubResource("Mesh_floor")
 
 [node name="FloorCollision" type="CollisionShape3D" parent="Floor"]
 shape = SubResource("Shape_floor")
