@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://ui/crosshair_hud.tscn" id="2_crosshair"]
+[ext_resource type="PackedScene" path="res://ui/goblin_console_hud.tscn" id="3_console"]
+[ext_resource type="PackedScene" path="res://ui/hotbar_hud.tscn" id="4_hotbar"]
+[ext_resource type="Material" path="res://assets/Grass/src/materials/grass_01/grass_ground_01.tres" id="5_ground_material"]
+[ext_resource type="Script" path="res://assets/Grass/dynamic_grass_patch.gd" id="6_dynamic_grass"]
+
+[sub_resource type="Environment" id="Environment_grass_field"]
+background_mode = 1
+background_color = Color(0.96, 0.97, 0.98, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.88, 0.9, 0.94, 1)
+ambient_light_energy = 0.9
+reflected_light_source = 2
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+size = Vector2(10000, 10000)
+
+[sub_resource type="BoxShape3D" id="GroundCollision"]
+size = Vector3(10000, 1, 10000)
+
+[node name="GrassField" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_grass_field")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0, 0.5, 0)
+material_override = ExtResource("5_ground_material")
+mesh = SubResource("GroundMesh")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundCollision")
+
+[node name="DynamicGrass" type="Node3D" parent="."]
+script = ExtResource("6_dynamic_grass")
+player_path = NodePath("../Player")
+active_radius = 28.0
+chunk_size = 10.0
+blades_per_square_meter = 16.0
+limit_to_surface = false
+distance_fade_width = 8.0
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0, 3)
+
+[node name="CrosshairHud" parent="." instance=ExtResource("2_crosshair")]
+
+[node name="GoblinConsoleHud" parent="." instance=ExtResource("3_console")]
+
+[node name="HotbarHud" parent="." instance=ExtResource("4_hotbar")]
