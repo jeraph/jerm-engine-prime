@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="JermEngine_Prime"
-run/main_scene="res://scenes/cave_whitebox.tscn"
+run/main_scene="res://scenes/grass_field.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
